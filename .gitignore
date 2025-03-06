@@ -1,0 +1,39 @@
+# Ignore virtual environment
+.venv/
+policychecker/
+
+# Ignore compiled Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore FAISS vector database files
+faiss_index/
+client_faiss_index/
+
+# Ignore generated output files
+output/
+comparison_results.xlsx
+
+# Ignore IDE and editor config files
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Ignore system-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore logs and temporary files
+logs/
+*.log
+*.bak
+*.swp
+
+# Ignore Jupyter Notebook checkpoints (if any)
+.ipynb_checkpoints/
+
+# Ignore environment-specific files
+.env
+*.env
