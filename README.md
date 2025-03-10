@@ -34,6 +34,13 @@ policychecker\Scripts\activate    # Windows
 pip install -r requirements.txt
 ```
 
+#### 🔹 Set GROQ API Key as an Environment Variable
+If using **Groq AI models**, set the API key:
+```bash
+$env:GROQ_API_KEY="your_groq_api_key_here"  # Windows (PowerShell)
+export GROQ_API_KEY='your_groq_api_key_here'  # Mac/Linux
+```
+
 ---
 
 ### **Step 2: Store Policies in Vector Database**
