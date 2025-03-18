@@ -1,0 +1,261 @@
+{
+    "Introduction to GDPR": [
+        "Does the vendor provide adequate notice and consent to data subjects regarding their personal data processing activities?",
+        "Does the vendor establish and maintain accurate records of personal data processing activities?",
+        "Does the vendor implement data subject rights procedures, including providing access to data, rectification, and erasure?",
+        "Does the vendor transfer personal data to third-party countries or international organizations that are GDPR-compliant or have adequate safeguards in place?"
+    ],
+    "Data Protection Policy": [
+        "Does the vendor have a clear data retention and disposal policy in place?",
+        "How does the vendor handle customer data breaches and unauthorised disclosures, and what procedures are in place to prevent such incidents?",
+        "Are the vendor's DP0, Complaints Team, and DPO personnel adequately trained to handle data protection queries, complaints, and incidents?"
+    ],
+    "Data Protection Terminology": [
+        "Can the vendor provide clear definitions of data subject rights in the context of data protection?",
+        "Does the vendor demonstrate that subject consent is a free and informed indication of a data subject's wishes?",
+        "Can the vendor describe the process for obtaining and recording data subject consent?",
+        "Does the vendor have measures in place to restrict third-party access to data subject personal data?"
+    ],
+    "Roles & Responsibilities for Data Protection": [
+        "Is the vendor's Data Protection Officer (DPO) knowledgeable about the bank's data protection policies and procedures?",
+        "Does the vendor have a mechanism in place for reporting and responding to data breaches?",
+        "Is data access control consistent with the bank's data protection policies and procedures?"
+    ],
+    "Lawful Grounds for Processing Personal Data": [
+        "Does the vendor's data processing comply with one of the bank's identified lawful grounds, such as consent, contract performance, or vital interests?",
+        "Does the vendor maintain records of lawful grounds for processing personal data, as required by the bank's policy?",
+        "Has the vendor obtained explicit consent from individuals for the processing of their personal data, as specified in the bank's policy?"
+    ],
+    "Data Protection Principles": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "Are data subjects properly informed and can they provide consent for the collection and processing of their personal data?",
+        "Does the vendor implement measures to ensure data accuracy, such as data validation and correction procedures?"
+    ],
+    "GDPR and Processing of Personal Data": [
+        "Does the vendor explicitly document the grounds for processing customer personal data?",
+        "Are consent, contract performance, and legal obligations accurately reflected in the vendor's data processing records?",
+        "Does the vendor ensure data minimization and store only the personal data necessary for the stated purposes?"
+    ],
+    "Special Category Personal Data": [
+        "Does the vendor obtain explicit consent from individuals whose special category personal data will be collected?",
+        "Are the vendor's staff aware of the bank's guidelines for handling special category personal data?",
+        "Does the vendor have the necessary consent management processes in place to handle opt-outs or withdrawal of consent from employees?"
+    ],
+    "Conditions for Processing Special Category Personal Data": [
+        "Does the vendor obtain explicit consent from individuals before collecting special category personal data?",
+        "Has the vendor identified and documented a lawful basis for collecting and processing special category personal data?",
+        "Will the vendor comply with the bank's requirements for data minimization and storage of special category personal data?"
+    ],
+    "Consent": [
+        "Does the vendor obtain explicit consent from data subjects before collecting and processing their personal data?",
+        "Is the vendor able to demonstrate a clear and transparent consent process, as required by the bank's policy?",
+        "Does the vendor provide data subjects with a straightforward method to withdraw consent and exercise their right to opt-out?"
+    ],
+    "Fair and Lawful Processing": [
+        "Does the vendor properly disclose data collection and storage practices to data subjects?",
+        "Does the vendor have a documented data subject rights procedure in place?",
+        "Can the vendor provide evidence of compliance with local data protection regulations?"
+    ],
+    "Your Responsibilities": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "Has the vendor ever experienced a data breach, and if so, how was it handled?",
+        "Does the vendor's data storage meet the bank's compliance requirements?",
+        "Are vendor staff aware of and trained on data protection policies and procedures?",
+        "Does the vendor have a confidentiality agreement or nondisclosure contract in place?"
+    ],
+    "Cookies": [
+        "Does the vendor explicitly obtain user consent for cookie deployment?",
+        "Is there transparency regarding how the vendor collects, stores, and accesses cookie-based user data?",
+        "Does the vendor's cookie management policy align with the General Data Protection Regulation (GDPR) guidelines?"
+    ],
+    "Marketing": [
+        "Does the vendor provide an opt-out option for marketing communications to customers?",
+        "Is the method for opting out of marketing communications clearly disclosed to customers?",
+        "Does the vendor's marketing communication framework respect customer preference settings once an opt-out has been made?"
+    ],
+    "Internal Processing Record": [
+        "Do vendor internal processing records include details of lawfully grounds for processing activities?",
+        "Are the vendor's internal processing records compliant with the bank's data retention requirements?",
+        "Does the vendor maintain accurate and up-to-date internal processing records for the specified retention period?"
+    ],
+    "Data Protection Impact Assessment (DPIA)": [
+        "Does the vendor document and implement DPIAs for personal data processing activities that pose a high risk?",
+        "Has the vendor provided information on their DPIA process and timelines for completing assessments?",
+        "Is the vendor's DPIA process ISO 29134 compliant or another recognized international standard?"
+    ],
+    "Records Retention": [
+        "Does the vendor have a documented records retention policy in place?",
+        "Is the vendor able to prove compliance with the bank's data retention requirements?",
+        "What is the vendor's process for regularly reviewing and updating retained records?"
+    ],
+    "Security and Confidentiality": [
+        "Does the vendor have policies and procedures in place to ensure the confidentiality of personal data?",
+        "Is the vendor's storage and transmission of personal data compliant with bank-approved security protocols?",
+        "Does the vendor provide training to its employees on handling personal data securely and confidentially?"
+    ],
+    "Data MIS Requests to BIU and Use of Hot Folder": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "What methods does the vendor use to ensure secure file transfer for BIU requests?",
+        "Can the vendor provide evidence of a recent security audit for their BIU data handling processes?"
+    ],
+    "Simple Read Access": [
+        "Does the vendor allow customers to access data without sharing their Seclore client credentials?",
+        "Is the vendor's simple read access feature designed to ensure that data is not cached or stored on their servers?",
+        "Does the vendor provide documentation that confirms simple read access is not allowed for personal data?"
+    ],
+    "Hot Folder and Data Sharing": [
+        "Does the vendor's Hot Folder meet the bank's data security and protection requirements?",
+        "Are all data storage and transfers using the vendor's Hot Folder encrypted?",
+        "Will the vendor allow ICICI Bank UK to perform regular security audits on their Hot Folder system?"
+    ],
+    "Personal Data Requests and Approval": [
+        "What process does the vendor have in place for handling and complying with personal data requests?",
+        "Does the vendor's DPO approval process ensure compliance with bank's standards and regulations?",
+        "How does the vendor verify the identity of individuals requesting their personal data?"
+    ],
+    "Testing and Data Protection": [
+        "Does the vendor obtain permission from both the IT department and the Data Protection Officer (DPO) before using any test data from the bank?",
+        "Does the vendor have policies and procedures in place to detect, report, and respond to data breaches involving test data?",
+        "Can the vendor provide proof that they remove or delete all sensitive test data at the end of the testing period?",
+        "Does the vendor provide any additional security controls or measures for handling test data that contains personal customer information?"
+    ],
+    "Outsourcing and Data Protection": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "What measures does the vendor take to protect Highly Confidential Information (HCI) in transit and at rest?",
+        "Has the vendor undergone a third-party security audit in the past 6 months and can provide the audited report to the bank?"
+    ],
+    "Transfers of Data outside the UK": [
+        "Does the vendor have a written policy for transferring personal data outside the UK to third-party countries?",
+        "Is the vendor's data transfer process compliant with Article 40 of the UK GDPR, or equivalent third-country transfer mechanism?",
+        "Has the vendor evaluated and documented the applicable data protection laws of the country the data is being transferred to?"
+    ],
+    "Adequate Safeguards and Model Contract Clauses": [
+        "Does the vendor ensure data protection by law in the third-party country?",
+        "Are the vendor's data protection policies and procedures documented and approved?",
+        "Does the vendor nominate a data protection officer to oversee personal data transfers?"
+    ],
+    "Rights of Data Subjects": [
+        "Does the vendor have a comprehensive data access request process in place?",
+        "Are data subjects notified in the event of a data breach caused by the vendor?",
+        "Has the vendor implemented procedures for data correction, including the accuracy of data subjects' information?",
+        "Does the vendor provide access to their data subject rights policy and procedures for audits?",
+        "Has the vendor adhered to any applicable data deletion timelines or schedules?"
+    ],
+    "Data Subject Access Requests (DSAR)": [
+        "Can the vendor confirm that they can provide personal data to data subjects within the 30-day timeframe?",
+        "How does the vendor ensure the secure transmission of personal data to data subjects during DSAR requests?",
+        "Does the vendor have a process in place to verify the identity of data subjects requesting access to their personal data?"
+    ],
+    "Complaints and Queries": [
+        "Does the vendor have a clear mechanism in place for handling customer complaints related to data protection?",
+        "How does the vendor ensure that customer data protection complaints are properly escalated and addressed?",
+        "Does the vendor have procedures in place to prevent unauthorized disclosure of customer data?"
+    ],
+    "Data Sharing": [
+        "Does the vendor comply with the bank's data encryption standards for all shared data?",
+        "Has the vendor conducted a Data Protection Impact Assessment (DPIA) for data sharing between organisations?",
+        "Does the vendor have a written agreement or contract outlining data protection responsibilities for shared personal and sensitive data?",
+        "Is the vendor's data sharing process compliant with applicable data protection laws and regulations?"
+    ],
+    "Substantial Damage and Distress Claims": [
+        "How does the vendor determine when a claim under Article 79 of the GDPR constitutes 'substantial damage' or 'distress'?",
+        "Is the vendor's Data Protection Officer responsible for handling claims made under Article 79 of the GDPR, and if so, what is the scope of their authority?",
+        "Does the vendor have a process in place to verify the identity of individuals making claims under Article 79 of the GDPR?"
+    ],
+    "Data Protection & Employees": [
+        "Does the vendor have a policy in place to protect employee personal data under the GDPR?",
+        "How does the vendor maintain and update employee data files to ensure compliance with data protection regulations?",
+        "Can the vendor provide evidence of employee data training programs for its staff, specifically addressing GDPR requirements?"
+    ],
+    "Data Sharing Request Form Template": [
+        "Does the vendor comply with the ICO's published data sharing request form template?",
+        "Has the vendor obtained necessary consents for processing and storing shared data?",
+        "Does the vendor's policy allow for data sharing in accordance with the ICO's guidelines?"
+    ],
+    "Substantial Damage and Distress Claims (Article 79)": [
+        "Does the vendor have a documented process in place for responding to substantial damage and distress claims made under section 10 of the GDPR?",
+        "Is the vendor's Data Protection Officer (DPO) responsible for handling claims under Article 79 of the policy?",
+        "Does the vendor provide evidence of having acknowledged and responded to substantial damage and distress claims in a timely manner?"
+    ],
+    "Data Protection Breaches": [
+        "Does the vendor have a defined incident response plan in place to address data breaches?",
+        "How does the vendor plan to notify the bank in the event of a data breach, and what is the communication timeline?",
+        "Is the vendor's process for reporting data breaches aligned with the bank's specified 24-hour notification requirement?",
+        "Does the vendor ensure the protection of sensitive information through data encryption and secure storage practices?"
+    ],
+    "Consequences of failure to comply with the data protection requirements": [
+        "What are the consequences for the vendor in case of non-compliance with the bank's data protection requirements?",
+        "How does the vendor plan to mitigate potential reputational damage resulting from data breaches or non-compliance?",
+        "What financial penalties did the vendor face in the past due to non-compliance with data protection regulations?",
+        "Has the vendor implemented measures to ensure they can recover from data-related incidents within the required timeframe?"
+    ],
+    "Data Protection Breach Reporting Process": [
+        "Does the vendor have a documented incident response plan in place for data breaches?",
+        "Will the vendor notify the bank's Data Protection Officer and Line Manager of any data breach within the required timeframe?",
+        "Does the vendor adhere to the bank's data classification and handling policies to prevent data breaches?"
+    ],
+    "Procedures for management of Data Breaches": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "Has the vendor implemented adequate measures to prevent unauthorized data access as required by GDPR?",
+        "Does the vendor have a documented incident response plan and is it triggered in case of a data breach?",
+        "Is the vendor authorized and registered under the relevant data protection authorities in the EU?",
+        "Has the vendor provided evidence of their compliance with GDPR guidelines and regulations?"
+    ],
+    "Data Protection Breach Management": [
+        "Does the vendor have measures in place to prevent loss of data or equipment that could lead to a data breach?",
+        "How does the vendor detect, respond, and contain unauthorized access to sensitive data?",
+        "Has the vendor implemented any processes to prevent or mitigate human error that could result in a data breach?",
+        "Does the vendor's incident response plan include communication protocols for informing affected customers?"
+    ],
+    "Initial Response to a Breach": [
+        "Does the vendor have a documented process for investigating and assessing the risks associated with a breach?",
+        "Does the vendor ensure notification to the Information Commissioner's Office (ICO) and other stakeholders within 72 hours in the event of a breach?",
+        "Does the vendor have a damage control measure in place to mitigate potential risks associated with a breach of personal data?"
+    ],
+    "Risk Assessment": [
+        "Does the vendor have procedures in place for conducting a risk assessment, including classifying breach severity levels (High, Medium, or Low) as per the bank's policy requirements?",
+        "When assessing breaches, does the vendor consider factors such as data sensitivity, potential harm, and the number of individuals affected?",
+        "Is there a recorded incident or breach where the vendor determined the breach risk level using a High, Medium, or Low categorization?"
+    ],
+    "Evaluation and Response": [
+        "Does the vendor follow a standard root cause analysis process for security incidents?",
+        "How will the vendor notify the Data Protection Officer about a security incident, and within what timeframe?",
+        "Does the vendor's incident response plan include informing affected individuals and relevant authorities as stated in the policy?"
+    ],
+    "Information Commissioner's Office (ICO)": [
+        "Does the vendor comply with the Data Protection Act 2018 and related UK data protection regulations?",
+        "Has the vendor implemented adequate protection for personal data, as required by the ICO?",
+        "Does the vendor have a record of registered data processors with the ICO, if necessary?",
+        "Has the vendor provided proof of compliance with the UK's GDPR obligations?"
+    ],
+    "Maximum Fines Leveled by ICO": [
+        "Does the vendor have a documented policy for GDPR compliance?",
+        "Has the vendor levied any significant fines on clients for GDPR violations?",
+        "Does the vendor's security measures align with the ICO's data protection regulations?"
+    ],
+    "Privacy Notice": [
+        "Does the vendor adhere to Data Protection Legislation and the provisions outlined in ICICI Bank's Privacy Notice?",
+        "What measures has the vendor implemented to protect personal data in accordance with the Privacy Notice?",
+        "Has the vendor provided a policy-specific compliance certificate for adherence to the Privacy Notice?"
+    ],
+    "Data Controller": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "Has the vendor identified themselves as a data processor or sub-processor in their agreement with ICICI Bank?",
+        "Does the vendor's data transfer agreements comply with the bank's obligations under the Data Protection Legislation?"
+    ],
+    "Data Protection Officer": [
+        "Will the vendor's Data Protection Officer be responsible for handling all data-related inquiries from the bank?",
+        "Is the vendor's data collection and processing practices aligned with the bank's privacy notice?",
+        "Does the vendor provide training to its employees on data protection and confidentiality?"
+    ],
+    "Collecting Information from You": [
+        "Does the vendor have a process in place to handle and store personal data obtained from various sources?",
+        "Is the vendor's data collection and processing compliant with applicable data protection regulations?",
+        "Does the vendor provide transparent notice to customers regarding data collection and usage?"
+    ],
+    "Kind of Information We Hold About You": [
+        "What types of personal data will the vendor be collecting, storing, and using on behalf of the bank?",
+        "Will the vendor be subject to any data retention policies that align with the bank's data protection policies?",
+        "Has the vendor implemented adequate security measures to protect sensitive personal data, such as financial information?"
+    ]
+}

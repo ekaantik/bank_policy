@@ -1,0 +1,22 @@
+{
+    "Your Responsibilities": [
+        "Has the vendor ever experienced a data breach, and if so, how was it handled?",
+        "Are vendor staff aware of and trained on data protection policies and procedures?",
+        "Does the vendor have data protection policies in place that align with GDPR and other DataProtectionLaws?",
+        "Does the vendor respect and facilitate Data Subjects Rights when processing PersonalData such as DataSubjectsRights?",
+        "Does the vendor comply with data protection requirements such as DataSecurityIncident protocols and DataSubjectsRights?",
+        "Are vendor staff trained on processing PersonalData and adhering to applicable data protection regulations?",
+        "Has the vendor performed PrivacyImpactAssessments before disclosing PersonalData to SupervisoryAuthority or other External Organizations?",
+        "Has the vendor appointed a Data Protection Officer and maintained DataSecurityIncidents incident response plans?",
+        "Does the vendor's partnership agreement comply with contract terms related to Data Processing, DataSecurity and DataSharing?",
+        "Does the vendor have the right to share customer credit information with authorized CRAs?"
+    ],
+    "Data MIS Requests to BIU and Use of Hot Folder": [
+        "Does the vendor comply with the bank's data encryption standards?",
+        "Can the vendor provide evidence of a recent security audit for their BIU data handling processes?"
+    ],
+    "Data Subject Access Requests (DSAR)": [
+        "Does the vendor have a process in place to verify the identity of data subjects requesting access to their personal data?",
+        "How does the vendor ensure the secure transmission of personal data to data subjects during DSAR requests?"
+    ]
+}

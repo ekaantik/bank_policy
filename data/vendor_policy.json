@@ -1,0 +1,102 @@
+[
+    {
+        "topic_name": "Subject and Parties",
+        "full_paragraph": "In this clause, for sole traders, partnerships and other un-incorporated customers \u201cyou\u201d or \u201cMerchant\u201d means the individuals who own the business and for corporate customers \u201cyou\u201d or \u201cMerchant\u201d means both the company and (if applicable), the directors, officers, shareholders and other parties responsible for the operation of the business. Unless otherwise stated below, in this clause 18 \u201cwe\u201d, \u201cus\u201d and \u201cour\u201d refer to one or more of GPN, Global Payments U.K. Ltd and Group Companies; \u201cGroup Companies\u201d refers to companies within the Global Payments group, including without limitation subsidiaries, associated and affiliated companies.",
+        "summary": "This section explains who is referred to as 'you' or 'Merchant' in the context of the agreement, and who are considered part of the Global Payments entity.",
+        "keywords": [
+            "GPN",
+            "Merchant",
+            "Group Companies"
+        ]
+    },
+    {
+        "topic_name": "Data Processing Notice",
+        "full_paragraph": "18.1 Merchant Data Processing Notice \u2013 The Merchant Data Processing Notice (\u201cNotice\u201d) sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services (\u201cServices\u201d).",
+        "summary": "The Data Processing Notice outlines how data is collected and used for card processing services.",
+        "keywords": [
+            "Data Processing Notice",
+            "Personal Data",
+            "Card Processing Services"
+        ]
+    },
+    {
+        "topic_name": "Data Sharing with Credit Reference Agencies",
+        "full_paragraph": "18.2 Data Sharing with Credit Reference Agencies (CRA), Fraud Prevention Agencies and Law Enforcement \u2013 GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organisations, in accordance with the Notice. GPN may share with CRAs the details of how you manage any card processing services.",
+        "summary": "This section outlines the sharing of data with credit reference agencies and other organizations for specific purposes.",
+        "keywords": [
+            "Credit Reference Agencies",
+            "Data Sharing",
+            "Fraud Prevention Agencies"
+        ]
+    },
+    {
+        "topic_name": "Default and Credit Reporting",
+        "full_paragraph": "If GPN makes demands for repayment following any default by you and you fail to repay the sum due in full or make (and adhere to) acceptable proposals for repayment within twenty eight (28) days, then in the absence of any genuine dispute about the amount owed, GPN may register the default with CRAs. This may affect your ability to obtain further credit.",
+        "summary": "This section discusses the process of default repayment and its impact on credit reporting.",
+        "keywords": [
+            "Default Repayment",
+            "Credit Reporting",
+            "CRAs"
+        ]
+    },
+    {
+        "topic_name": "Termination of Service",
+        "full_paragraph": "If we have terminated your UnionPay acceptance under clause 14.6, we will inform UnionPay in writing that we have terminated our agreement with you to process UnionPay transactions. UnionPay will then add you to their \u201cNegative File\u201d a list of all merchants who are suspended from UnionPay card payment acceptance.",
+        "summary": "This section explains the consequences of terminating a service, including the addition to a negative file.",
+        "keywords": [
+            "Termination of Service",
+            "UnionPay",
+            "Negative File"
+        ]
+    },
+    {
+        "topic_name": "Confidentiality",
+        "full_paragraph": "18.3 Confidentiality - Since the documents constituting the Agreement contain certain information designed to help you reduce the risk of fraud you must keep them secure and not disclose them to the general public.",
+        "summary": "This section stresses the importance of keeping confidential information secure and not sharing it with the public.",
+        "keywords": [
+            "Confidentiality",
+            "Fraud Prevention",
+            "Public Disclosure"
+        ]
+    },
+    {
+        "topic_name": "Data Processing Obligations",
+        "full_paragraph": "18.4 Data Processing \u2013 This provision sets out the obligations and rights of the parties with regard to processing of Personal Data to provide Services under this Agreement, as required by the Data Protection Laws. In particular, it sets out, in relation to the processing: \u2022 Subject matter, nature and purpose \u2013 the processing of data in the course of providing card processing services, in order to permit the Merchant to take payment from customers for goods or services \u2022 Duration \u2013 the term of this Agreement \u2022 Type of personal data \u2013 transactional data required for the provision of the Services, including card number \u2022 Categories of data subjects \u2013 customers of the Merchant who engage in payment card transactions.",
+        "summary": "This section outlines the obligations related to the processing of personal data, including its purpose, duration, and what data is processed.",
+        "keywords": [
+            "Data Processing",
+            "Personal Data",
+            "Payment Card Transactions"
+        ]
+    },
+    {
+        "topic_name": "GPN's Data Processing Responsibilities",
+        "full_paragraph": "You authorise GPN to process the Personal Data during the term of this Agreement. GPN will process the Personal Data only on your documented instructions (including this Agreement), unless GPN or the relevant Sub-Processor is required to process Personal Data to comply with applicable laws, in which case GPN will notify you of such legal requirement prior to such processing unless such applicable laws prohibit notice on public interest grounds.",
+        "summary": "This section clarifies GPN's role in processing personal data, emphasizing the instructions from the merchant.",
+        "keywords": [
+            "GPN",
+            "Data Processing",
+            "Merchant Instructions"
+        ]
+    },
+    {
+        "topic_name": "Sub-Processors and Data Transfers",
+        "full_paragraph": "You authorise GPN to engage any person as a Sub-Processor for the processing of Personal Data. We will inform you of any intended changes concerning the addition or replacement of Sub-Processors, thereby giving you the opportunity to object to such changes.",
+        "summary": "This section discusses the use of sub-processors in data processing and the requirement for informing the merchant.",
+        "keywords": [
+            "Sub-Processors",
+            "Data Transfers",
+            "Merchant Notification"
+        ]
+    },
+    {
+        "topic_name": "Data Security and Incident Response",
+        "full_paragraph": "GPN will implement appropriate technical and organisational measures to protect against a Data Security Incident, and notify you without undue delay after becoming aware of a Data Security Incident, and will provide reasonable assistance to you (at your cost) in: \u2022 complying with your obligations under the Data Protection Laws relating to the security of processing Personal Data; \u2022 responding to requests within the timescales required by the Data Protection Laws for exercising data subjects\u2019 rights under the Data Protection Laws, including by appropriate technical and organisational measures, insofar as this is possible; \u2022 documenting any Data Security Incidents and reporting any Data Security Incidents to any supervisory authority and/or data subjects; and \u2022 conducting privacy impact assessments of any processing operations and consulting with supervisory authorities, data subjects and their representatives accordingly.",
+        "summary": "This section emphasizes GPN's responsibility for data security, incident response, and complying with data protection laws.",
+        "keywords": [
+            "Data Security",
+            "Incident Response",
+            "Data Protection Laws"
+        ]
+    }
+]

@@ -1,0 +1,524 @@
+[
+    {
+        "topic_name": "Introduction to GDPR",
+        "full_paragraph": "The General Data Protection Regulation (EU) 2016/679 (\"GDPR\") is a regulation in EU law on data protection and privacy for all individuals within the European Union (EU) and the European Economic Area (EEA). With the Brexit transition period ended on 31 December 2020, the EU GDPR being an EU Regulation no longer applies to the UK. Therefore, the Bank will comply with UK data protection law. Further, the GDPR has been incorporated into UK data protection law as the UK GDPR.",
+        "summary": "The GDPR is a regulation in EU law on data protection and privacy. The EU GDPR no longer applies to the UK, and the Bank will comply with UK data protection law.",
+        "keywords": [
+            "GDPR",
+            "Data Protection Regulation",
+            "UK GDPR"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Policy",
+        "full_paragraph": "The Data Protection Policy forms a part of the Data Protection Manual and outlines the requirements of data protection legislation and associated regulations including the UK General Data Protection Regulation (\"Data Protection Legislation\") and how to ensure ICICI Bank remains compliant with it (the \"Policy\"). If the guidance given here does not provide sufficient clarity for your situation, guidance should be sought from ICICI Bank's Data Protection Officer (\"DPO\").",
+        "summary": "The Data Protection Policy outlines the requirements of data protection legislation and associated regulations for ICICI Bank to remain compliant.",
+        "keywords": [
+            "Data Protection Policy",
+            "Data Protection Legislation",
+            "UK GDPR"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Terminology",
+        "full_paragraph": "Data subjects for the purpose of this Policy include all living individuals about whom we hold personal data. A data subject need not be a UK national or resident. Al data subjects have legal rights in relation to their personal data. Consent a freely given, specific, informed and unambiguous indication of the wishes of a data subject in the form of a statement or by a clear affirmative action, signifying an agreement on how his/ her personal data should be processed.",
+        "summary": "Data subjects are living individuals with legal rights in relation to their personal data, and consent is a freely given indication of a data subject's wishes.",
+        "keywords": [
+            "Data Subjects",
+            "Consent",
+            "Personal Data Rights"
+        ]
+    },
+    {
+        "topic_name": "Roles & Responsibilities for Data Protection",
+        "full_paragraph": "ICICI Bank's DPO is Ms. Nalini Modi. Article 39 of GDPR defines the tasks of the data protection officer/duties as follows: The data protection officer shall have at least the following tasks: a) to inform and advise the controller or the processor and the employees who carry out processing of their obligations pursuant to this Regulation and to other Union or Member State data protection provisions;",
+        "summary": "The Data Protection Officer (DPO) is responsible for informing and advising on data protection obligations and tasks.",
+        "keywords": [
+            "Data Protection Officer",
+            "Roles and Responsibilities",
+            "GDPR"
+        ]
+    },
+    {
+        "topic_name": "Lawful Grounds for Processing Personal Data",
+        "full_paragraph": "Before personal data can be processed, any of the following lawful grounds for processing may be used: - Consent of the data subject; - Processing necessary for the performance of a contract to which the data subject is a party; - Processing necessary for compliance with a legal obligation to which the Data Controller is subject; - Processing necessary for the protection of vital interests of the data subject or another natural person;",
+        "summary": "Personal data may be processed on several lawful grounds, including consent, contract performance, legal obligation, and vital interests.",
+        "keywords": [
+            "Lawful Grounds",
+            "Processing Personal Data",
+            "Consent"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Principles",
+        "full_paragraph": "The principles are summarised as follows, personal data: 1. must be processed lawfully, fairly and in a transparent manner; 2. must be held for limited purposes in an appropriate way; 3. must be adequate, relevant and not excessive in relation to the purpose(s) for which it is processed ('data minimisation principle); 4. must be accurate and, where necessary, kept up to date;",
+        "summary": "Personal data must be processed lawfully, fairly, and transparently, as well as accurately and not held excessively.",
+        "keywords": [
+            "Data Protection Principles",
+            "Personal Data",
+            "Accuracy"
+        ]
+    },
+    {
+        "topic_name": "GDPR and Processing of Personal Data",
+        "full_paragraph": "one of the following grounds listed under GDPR must be satisfied, - the data subject must give an explicit consent to the processing; - the processing must be necessary for the performance of a contract to which the data subject is a party, or with a view to entering into such a contract; - the processing must be necessary to comply with any legal obligation to which ICICI Bank is subject, other than an obligation by contract; - the processing is necessary for the purposes of legitimate interests pursued by lCICI Bank or by the third party or parties to whom the data is disclosed, except where the processing is unwarranted in any particular case because of prejudice to the rights and freedoms or legitimate interests of the data subject; and - the processing is necessary in order to protect the vital interest of the data subject (i.e. it is literally 'a matter of life and death'). Of above, option 2 is most relevant to the Bank. If you are unsure which condition is being utilised for the processing of Personal Data you should contact the Data Protection Officer/Compliance Department.",
+        "summary": "GDPR requires grounds for processing personal data, with option 2 being most relevant to the Bank. Consent, contract performance, and legal obligations are essential for data processing.",
+        "keywords": [
+            "GDPR",
+            "Consent",
+            "Contract",
+            "Legal Obligation"
+        ]
+    },
+    {
+        "topic_name": "Special Category Personal Data",
+        "full_paragraph": "Special category personal data, as defined above, may only be processed in limited circumstances and with stricter controls than other personal data.. There are additional conditions which must be met when processing sensitive personal data, of which the most relevant to ICICI Bank is that the data subject must give explicit consent to the processing when the personal data is collected, although there are certain other options for legitimising the use of special categories of data (such as if it is required by law). Explicit consent means the individual must consent to all aspects of the processing, and that the consent must be clear and unambiguous. ICICI Bank has determined that it holds special category data for its employees, such as racial or ethnic origin, health records, medical history and criminal records of employees under the Senior Management Regime and the valid lawful basis to collect and hold this data is fulfilment of contract.",
+        "summary": "Special category personal data requires explicit consent and stricter controls. ICICI Bank holds such data for employees and uses lawful basis for collection.",
+        "keywords": [
+            "Special Category",
+            "Explicit Consent",
+            "Fulfilment of Contract"
+        ]
+    },
+    {
+        "topic_name": "Conditions for Processing Special Category Personal Data",
+        "full_paragraph": "There are additional conditions which must be met when processing sensitive personal data, of which the most relevant to ICICI Bank is that the data subject must give explicit consent to the processing when the personal data is collected, although there are certain other options for legitimising the use of special categories of data (such as if it is required by law). Explicit consent means the individual must consent to all aspects of the processing, and that the consent must be clear and unambiguous. ICICI Bank has determined that it holds special category data for its employees, such as racial or ethnic origin, health records, medical history and criminal records of employees under the Senior Management Regime and the valid lawful basis to collect and hold this data is fulfilment of contract.",
+        "summary": "Special category data requires explicit consent and lawful basis for collection. ICICI Bank uses fulfilment of contract for its employees.",
+        "keywords": [
+            "Explicit Consent",
+            "Fulfilment of Contract",
+            "Lawful Basis"
+        ]
+    },
+    {
+        "topic_name": "Consent",
+        "full_paragraph": "It should be noted that Data Protection Legislation sets a high standard for consent and it may not always be the easiest or most appropriate lawful basis to rely on for processing personal data. Any consent obtained must be freely given, specific and informed. The individual giving consent must give an unambiguous indication of agreement with a clear, affirmative action. We must also ensure that, wherever consent is relied on, the data subject is notified of their right to withdraw such consent at any time, we must offer a simple way of doing so to that data subject, and we must act on withdrawals of consent as soon as we Can. Freely given consent means that an individual has a genuine choice and control over how their personal data is used. If the individual has no real choice, consent is not freely given and it will be invalid.",
+        "summary": "Consent must be freely given, specific, and informed. Data subjects have the right to withdraw consent at any time.",
+        "keywords": [
+            "Consent",
+            "Free Choice",
+            "Withdrawal"
+        ]
+    },
+    {
+        "topic_name": "Fair and Lawful Processing",
+        "full_paragraph": "As part of ICICI Bank's obligation to act 'fairly' under the GDPR, the data subject must be informed about how a data controller processes their personal data, in a way that is free of charge, concise, transparent, intelligible and easily accessible. It might be written in clear and plain language. The most common way to provide this information is in a privacy notice. There are certain exemptions from these obligations to inform, for example where the data subject already has the information or where there is some legal or professional obligation restricting its disclosure.",
+        "summary": "Data controllers must inform data subjects about personal data processing in a clear and transparent manner.",
+        "keywords": [
+            "Transparency",
+            "Privacy Notice",
+            "Data Subject Rights"
+        ]
+    },
+    {
+        "topic_name": "Your Responsibilities",
+        "full_paragraph": "Each member of Staff agrees that they will: - comply with the data protection principles as set out above at all times when accessing or otherwise processing personal data of which lCICI Bank is a data controller in the course of their employment; - apply as relevant all other data protection obligations from time to time required of Staff by ICICI Bank in respect of ICICI Bank personal data; - keep personal data confidential to the extent required; - process personal data only as part of their duties to ICICI Bank and never for any other person or organisation or for their private own use; - bring any suspected breach of Data Protection Legislation in respect of personal data to the attention of DPO and Compliance team;",
+        "summary": "Staff members are responsible for complying with data protection principles and keeping personal data confidential.",
+        "keywords": [
+            "Data Protection Principles",
+            "Confidentiality",
+            "Breach Notification"
+        ]
+    },
+    {
+        "topic_name": "Cookies",
+        "full_paragraph": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website: 1. is provided with clear, unambiguous and comprehensive information about the purposes of access, processing and storage of that information; and 2. has freely given his or her consent to enable non-essential cookies which includes analytics cookies too.",
+        "summary": "Cookies require explicit consent and comprehensive information about data access and storage.",
+        "keywords": [
+            "Cookies",
+            "Consent",
+            "Comprehensive Information"
+        ]
+    },
+    {
+        "topic_name": "Marketing",
+        "full_paragraph": "The customer must be given the opportunity to opt out of receiving marketing by the Bank, Group and third parties. This should be by way of an opt out/opt in section on an application form and included in the promotional messages sent by the Bank.",
+        "summary": "Customers must be given the opportunity to opt out of marketing communications.",
+        "keywords": [
+            "Marketing",
+            "Opt Out",
+            "Customer Choice"
+        ]
+    },
+    {
+        "topic_name": "Internal Processing Record",
+        "full_paragraph": "The internal processing record should include but not limited to: - details of processing activities and lawful grounds of processing; - categories of personal data and data subjects: - details of any recipients of personal data; and - applicable retention periods and relevant processes.",
+        "summary": "Internal processing records must include details of processing activities, lawful grounds, and retention periods.",
+        "keywords": [
+            "Internal Processing Record",
+            "Processing Activities",
+            "Retention Periods"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Impact Assessment (DPIA)",
+        "full_paragraph": "As per GDPR, DPIA should be done out before carrying out processing likely to result in high risk to individuals' interests. This is a key element of the focus on accountability and data protection by design, and a more risk-based approach to compliance.",
+        "summary": "DPIA is required before processing personal data that poses a high risk to individuals' interests.",
+        "keywords": [
+            "DPIA",
+            "High Risk",
+            "Accountability"
+        ]
+    },
+    {
+        "topic_name": "Records Retention",
+        "full_paragraph": "Personal Data should not be kept for longer than is necessary for the purpose for which it was being processed. Personal Data records should be periodically reviewed to assess whether it is necessary to continue storing the personal data.",
+        "summary": "Personal data should be retained only for the necessary period and regularly reviewed.",
+        "keywords": [
+            "Records Retention",
+            "Personal Data",
+            "Retention Period"
+        ]
+    },
+    {
+        "topic_name": "Security and Confidentiality",
+        "full_paragraph": "The safe handling of Data is essential to ICICI Bank's continuing operation, particularly as the business expands. Employees are responsible to ensure that personal information is held securely and is not disclosed to any unauthorised third party.",
+        "summary": "Personal data must be handled securely and confidentially.",
+        "keywords": [
+            "Security",
+            "Confidentiality",
+            "Personal Data"
+        ]
+    },
+    {
+        "topic_name": "Data MIS Requests to BIU and Use of Hot Folder",
+        "full_paragraph": "The Bank has Seclore based file encryption system as an automated process for transfer of data files from BIU server in India to a folder hosted in UK File Server.",
+        "summary": "Data MIS requests are made to BIU using a secure file encryption system.",
+        "keywords": [
+            "Data MIS",
+            "BIU",
+            "File Encryption"
+        ]
+    },
+    {
+        "topic_name": "Simple Read Access",
+        "full_paragraph": "All staff members requiring simple read access need not install any Seclore client software for accessing data shared by BIU. However in case there are requirements to modify, delete and forward / store data, employees would need to install Seclore client..",
+        "summary": "Staff members need Seclore client for modifying, deleting, or storing data but not for simple read access.",
+        "keywords": [
+            "Seclore client",
+            "read access",
+            "data modification"
+        ]
+    },
+    {
+        "topic_name": "Hot Folder and Data Sharing",
+        "full_paragraph": "Additionally, ICICI Bank UK has created a 'Hot Folder' on shared drive (172.24.40.27) with the name \"Seclore_UK\" Any file placed in this folder will be Seclore protected. All staff members must use this folder to save the data generated irrespective of its source i.e. BIU, sales CRM, branch generated, etc.",
+        "summary": "ICICI Bank UK created a Hot Folder for Seclore data protection and all staff members must use it for data storage.",
+        "keywords": [
+            "Hot Folder",
+            "data sharing",
+            "Seclore protection"
+        ]
+    },
+    {
+        "topic_name": "Personal Data Requests and Approval",
+        "full_paragraph": "Further, as per the process defined under the DPIA process, any data request being sent to BIU which includes personal data of customers needs to be first sent for approval to the DPO. Employees should attach the approval received from DPO when raising a Service Request (SR) in the system for BIU to extract the data.",
+        "summary": "Personal data requests require DPO approval before BIU can process data.",
+        "keywords": [
+            "DPIA process",
+            "DPO approval",
+            "personal data"
+        ]
+    },
+    {
+        "topic_name": "Testing and Data Protection",
+        "full_paragraph": "Refer Appendix 4 on the process note for accessing customer data internally. Test Data Live Data should not be used in systems testing unless unavoidable and with the knowledge and prior consent of IT Security and the Data Protection Officer.",
+        "summary": "Test data should not be used without permission from IT and DPO.",
+        "keywords": [
+            "test data",
+            "data protection",
+            "IT Security"
+        ]
+    },
+    {
+        "topic_name": "Outsourcing and Data Protection",
+        "full_paragraph": "3.15 Outsourcing/Third Party Processors Due diligence should be undertaken by the relevant business owner before using third parties, to ensure that adequate data protection controls are in place.",
+        "summary": "Due diligence is required for third-party vendors to ensure adequate data protection controls.",
+        "keywords": [
+            "outsourcing",
+            "third-party vendors",
+            "data protection controls"
+        ]
+    },
+    {
+        "topic_name": "Transfers of Data outside the UK",
+        "full_paragraph": "A transfer of personal data only occurs when the personal data moves to a third country outside the UK. The personal data is merely \"in transit\" if it travels via a server and the information is neither stored, accessed nor manipulated from that country.",
+        "summary": "Personal data transfer occurs outside the UK only when data moves to a third country.",
+        "keywords": [
+            "personal data",
+            "data transfer",
+            "third country"
+        ]
+    },
+    {
+        "topic_name": "Adequate Safeguards and Model Contract Clauses",
+        "full_paragraph": "If the transfer of personal data outside the UK is to a country which is not on the ICO or UK 'adequacy regulations' that provide adequate protection for the rights of the data then ICICI Bank may be able to comply with Data Protection Legislation with respect to the transfer by putting adequate safeguards in place such as, Standard Contractual Clauses (SCCs or model clauses).",
+        "summary": "Adequate safeguards must be put in place for personal data transfers outside the UK.",
+        "keywords": [
+            "adequate safeguards",
+            "model contract clauses",
+            "Data Protection Legislation"
+        ]
+    },
+    {
+        "topic_name": "Rights of Data Subjects",
+        "full_paragraph": "All data subject requests need to be responded by the Bank within 30 days from the receipt and without charging a fee. Data subjects have the right to be informed about the processing of their personal data, request subject access report, rectification of their personal data, erasure of their personal data, object or withdraw their consent to processing, restrict processing of their personal data, and data portability.",
+        "summary": "Data subjects have several rights, including access to information, data correction, and deletion.",
+        "keywords": [
+            "data subjects",
+            "data rights",
+            "data subject requests"
+        ]
+    },
+    {
+        "topic_name": "Data Subject Access Requests (DSAR)",
+        "full_paragraph": "A subject access request is a request by an individual for a copy of the information held about him on our records. ICICI Bank must provide the requested information free of charge unless where the Bank finds the request to be unfounded or excessive under GDPR.",
+        "summary": "Data subjects can request access to their personal data, and ICICI Bank must provide it within 30 days.",
+        "keywords": [
+            "DSAR",
+            "data access",
+            "GDPR"
+        ]
+    },
+    {
+        "topic_name": "Complaints and Queries",
+        "full_paragraph": "Customer data protection complaints are most likely to fall into the following categories: ille-gal or unfair processing of the customer's data.",
+        "summary": "Complaints about data processing are typically related to unfair or illegal processing.",
+        "keywords": [
+            "complaints",
+            "data protection",
+            "customer data"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Policy",
+        "full_paragraph": "data; \u27a2 excessive information held on the customer; \u27a2 inaccurate or incorrect information held; \u27a2 information being retained for longer than is necessary; \u27a2 delays in responding to Subject Access Requests, or insufficient information being supplied; \u27a2 requests to cease processing due to the processing causing damage or distress; \u27a2 unauthorised disclosure of the customer's information; and \u27a2 a marketing opt-out having been ignored. The DP0 should, in the first instance, handle any general data protection queries. Complaints should be handled in accordance with ICICI Bank's documented complaints procedure. Complaints will be investigated by ICICI Bank's Complaints Team with guidance from the DPO or Data Protection Manager.",
+        "summary": "Data Protection Policy outlines the handling of customer data, including excessive information, inaccurate data, and unauthorised disclosure. The DP0 handles general data protection queries, and complaints are investigated by the Complaints Team with guidance from the DPO.",
+        "keywords": [
+            "data protection policy",
+            "customer data",
+            "subject access requests"
+        ]
+    },
+    {
+        "topic_name": "Data Sharing",
+        "full_paragraph": "The Bank abides by the statutory code of practice made under section 121 of the Data Protection Act 2018 which describes how personal data must be shared between organisations that are controllers. Data sharing can take place in a routine, scheduled way or on a one-off basis. Sharing data with a Processor is not covered by the Code. As per the Code, when considering sharing personal or sensitive data: \u25cf you must comply with data protection law; \u25cf assess the risks and consider using a Data Protection Impact Assessment (DPIA), if required; and \u25cf it is good practice to have a data sharing agreement.",
+        "summary": "Data Sharing outlines the procedures for sharing personal and sensitive data between organisations, including complying with data protection law and conducting a DPIA.",
+        "keywords": [
+            "data sharing",
+            "data protection law",
+            "data protection impact assessment"
+        ]
+    },
+    {
+        "topic_name": "Complaints and Queries",
+        "full_paragraph": "Customer data protection complaints are most likely to fall into the following categories: \u27a2 illegal or unfair processing of the customer's data; \u27a2 excessive information held on the customer; \u27a2 inaccurate or incorrect information held; \u27a2 information being retained for longer than is necessary; \u27a2 delays in responding to Subject Access Requests, or insufficient information being supplied; \u27a2 requests to cease processing due to the processing causing damage or distress; \u27a2 unauthorised disclosure of the customer's information; and \u27a2 a marketing opt-out having been ignored.",
+        "summary": "Complaints and Queries examines the categories of customer data protection complaints, including illegal processing, excessive information, and unauthorised disclosure.",
+        "keywords": [
+            "complaints",
+            "customer data protection",
+            "subject access requests"
+        ]
+    },
+    {
+        "topic_name": "Substantial Damage and Distress Claims",
+        "full_paragraph": "ICICI Bank will respond within as soon as possible of no later than a month to all claims made under Article 79 (right to prevent processing likely to cause damage or distress) of the GDPR. The Data Protection Officer will handle all such claims, with legal input if appropriate.",
+        "summary": "Substantial Damage and Distress Claims outlines the procedures for responding to claims made under Article 79 of the GDPR, including handling claims by the Data Protection Officer.",
+        "keywords": [
+            "substantial damage",
+            "distress claims",
+            "data protection officer"
+        ]
+    },
+    {
+        "topic_name": "Data Protection & Employees",
+        "full_paragraph": "Employees ' and other Staff personal data falls within the scope of the GDPR in the same way as customers' personal data, and therefore all aspects of this Policy apply to ICICI Bank's employees. HR should maintain employee data files and managers should not keep any information on employees other than that which relates to current live issues (e.g. disciplinary/poor performance/performance appraisal documents).",
+        "summary": "Data Protection & Employees examines the application of the GDPR to employee personal data, including maintaining employee data files and keeping current records.",
+        "keywords": [
+            "data protection and employees",
+            "gdpr",
+            "employee data files"
+        ]
+    },
+    {
+        "topic_name": "Data Sharing Request Form Template",
+        "full_paragraph": "The Data Sharing Request Form Template published by ICO may be referred where this Scenario applies.",
+        "summary": "Data Sharing Request Form Template refers to the template published by ICO for data sharing requests.",
+        "keywords": [
+            "data sharing request form",
+            "ico template",
+            "data sharing"
+        ]
+    },
+    {
+        "topic_name": "Substantial Damage and Distress Claims (Article 79)",
+        "full_paragraph": "ICICI Bank will respond within 21 calendar days to all claims made under section 10 (right to prevent processing likely to cause damage or distress) of the GDPR. The Data Protection Officer will handle all such claims, with legal input if appropriate.",
+        "summary": "Substantial Damage and Distress Claims (Article 79) outlines the procedures for responding to claims made under section 10 of the GDPR, including handling claims by the Data Protection Officer.",
+        "keywords": [
+            "substantial damage",
+            "distress claims",
+            "article 79",
+            "gdpr"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Breaches",
+        "full_paragraph": "If you lose or suspect you have lost any confidential information (whether or not containing personal data), a laptop, blackberry, iPhone, iPad or any other device that contains or permits access to any of ICICI Bank's or individuals' confidential information, (whether or not the device is owned by ICICI Bank), you must take the following steps: \u25cf notify the DPO through a telephone call or an email without any undue delay and under any circumstances not beyond 24 hours of discovery of a data breach incident;",
+        "summary": "Data Protection Breaches outlines the procedures for reporting data breaches, including notifying the DPO within 24 hours.",
+        "keywords": [
+            "data protection breaches",
+            "dpo",
+            "notification"
+        ]
+    },
+    {
+        "topic_name": "Consequences of failure to comply with the data protection requirements",
+        "full_paragraph": "Any breach of the data protection requirements may result in reputational damage to ICICI Bank and the consequential loss of confidence in ICICI Bank's ability to process Personal Data responsibly and securely could lead to lost revenue which far outweighs the immediate legal or regulatory punishment.",
+        "summary": "Consequences of failure to comply with the data protection requirements examines the potential consequences of non-compliance, including reputational damage and loss of revenue.",
+        "keywords": [
+            "data protection requirements",
+            "non-compliance",
+            "consequences"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Breach Reporting Process",
+        "full_paragraph": "Any suspected or actual data security breach should be reported immediately to the Line Manager, Head of the Business, Data Protection Officer and / or his designated Data Protection Manager. The Data Protection Officer will keep accurate records of all material data protection and security breaches, their impact and outcome.",
+        "summary": "Data Protection Breach Reporting Process outlines the procedures for reporting data breaches, including immediate notification to the Line Manager, Head of the Business, and Data Protection Officer.",
+        "keywords": [
+            "data protection breach reporting process",
+            "notification",
+            "data protection officer"
+        ]
+    },
+    {
+        "topic_name": "Procedures for management of Data Breaches",
+        "full_paragraph": "All Data Controllers have a responsibility under the GDPR to ensure appropriate and proportionate security of the personal data they hold. When external organisations such as ICICI Bank limited (the Parent Bank) or other outsourced vendors process customer data on behalf of the UK Bank, they will normally act as data processors.",
+        "summary": "Procedures for management of Data Breaches examines the responsibility of Data Controllers under the GDPR to ensure secure data storage and handling, including outsourced vendors.",
+        "keywords": [
+            "data breaches",
+            "gdpr",
+            "data controllers"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Breach Management",
+        "full_paragraph": "A data security breach can occur in a number of ways, such as: - Loss or theft of data or equipment on which data is stored. - Inappropriate access controls allowing unauthorised use. - Equipment failure. - Human error in dealing with personal information.",
+        "summary": "Data Protection Breach Management outlines the potential causes of data breaches, including loss of data or equipment, unauthorized access, and human error.",
+        "keywords": [
+            "data protection breach management",
+            "causes of data breaches",
+            "loss of data"
+        ]
+    },
+    {
+        "topic_name": "Initial Response to a Breach",
+        "full_paragraph": "Policy. The Head of Department (or his nominated Manager) where the breach has Occurred should take the lead on investigating and assessing the risks associated with the breach with the support of the Data Protection Officer or his designated Data Protection manager. In order to lim\u00edt damage, the Head of Department should establish whether there is anything that can be done to recover any losses the breach can or might have caused. These could include making arrangements to isolate or close a compromised section of the IT network, recall any erroneously sent email, find a lost piece of equipment etc. The Data Protection officer or his nominated manager will inform the Police, if appropriate. The Data Protection Officer or his nominated manager will notify the Information Commissioner's Office (ICO) of the breach within 72 hours in line with guidelines under \"Notification of breaches\", in consultation with the Management Committee members. The Commissioner believes that \"serious breaches\" should be notified. There is no definition for \"serious breaches\", but the decision would be based on issues such as harm/distress caused to data subjects -e.g. identity theft through loss of details on passport; volume of data lost e.g. unencrypted laptop with personal details; and loss of sensitive data - e.g. manual file with financial records.",
+        "summary": "The Head of Department or Data Protection Officer shall investigate and assess the risks associated with a breach, establish damage control measures, and notify the Information Commissioner's Office (ICO) within 72 hours. This includes notifying the Police and Management Committee members.",
+        "keywords": [
+            "Breach Investigation",
+            "Damage Control",
+            "Data Protection",
+            "Information Commissioner's Office"
+        ]
+    },
+    {
+        "topic_name": "Risk Assessment",
+        "full_paragraph": "Assessing the risks The Head of Department or his designated manager should undertake an assessment of the risks associated with the breach as a priority. The breach should be designated as a \"High\", \"Medium\", or \"Low\" risk. In placing a breach into one of these risk categories, the assessment should consider: What type of data is involved? How sensitive is it? Is it sensitive personal details (e.g. health records) or other data types which are sensitive because of what might happen if it is misused (e.g. bank account details). If data has been lost or stolen, are there any protections in place such as encryption? If data has been stolen, could it be used for purposes which are harmful to the individuals to whom the data relate; if it has been damaged, this poses a different type and level of risk. What could the data tell a third party about the individual? Sensitive data could mean very little to an opportunistic laptop thief while the loss of apparently trivial snippets of information could help a determined fraudster build up a detailed picture of other people. How many individuals' personal data is affected by the breach? It is not necessarily the case that the bigger risks will accrue from the loss of large amounts of data but is certainly an important determining factor in the overall risk assessment. Who are the individuals whose data has been breached? Are they staff, customers, clients or suppliers? What harm can come to those individuals as a result of the breach? Are there risks to physical safety or reputation, financial loss or a combination of these and other aspects of their life? Are there wider consequences to consider such as a risk to public health or loss of public confidence in an important service you provide? The risk category should be approved by the Data Protection officer.",
+        "summary": "The Head of Department or Data Protection Officer shall conduct a risk assessment to classify the breach as High, Medium, or Low risk, considering factors such as data sensitivity, potential harm, and the number of individuals affected.",
+        "keywords": [
+            "Risk Assessment",
+            "Data Sensitivity",
+            "Breach Classification",
+            "Data Protection Officer"
+        ]
+    },
+    {
+        "topic_name": "Evaluation and Response",
+        "full_paragraph": "In all cases involving a breach, a root cause analysis should be undertaken. The Head of Department must provide a copy of the RCA, and any action taken to prevent future breaches, to the Data Protection Officer. Data Protection Incidents and Breaches Flowchart : Coutroller detects de awue of a sty sncident nd estatlsies if eoual data beact bas occured ls the breach hkelr to result s) a nsk to uIdit1duals 1gts and feedous? Tes Is the breach lukely to st i a hugh ask to ndinals rcbis and icedoms^ No The controller becomnes \"aware of a personal data breach and as5esses risk to md:1duals No No requueuletut lo botify super1sor auhoutv or Indiduals Notefy copeent superisory uthont\u00fd If the breich affecis mdrndLals i 110re 1lhan one Menber State. otify eacu conpeteit supesoy auttoatty accosd1ngly No requfeueut to nou individua!s Noniv a\u00e3ected snd1rduals und. vthere cequred. pro:ide unforation on steps they can take to p1otect tiemseles #on consequences of the breach Al breacses secordable ULde1 Article 33(5) Breacl sl1ould be docune1led asd record miuntauned by the controller",
+        "summary": "The Head of Department shall conduct a root cause analysis and provide a copy of the report to the Data Protection Officer. This includes informing affected individuals and notifying relevant authorities.",
+        "keywords": [
+            "Root Cause Analysis",
+            "Data Protection Officer",
+            "Breath Notification",
+            "Affected Individuals"
+        ]
+    },
+    {
+        "topic_name": "Information Commissioner's Office (ICO)",
+        "full_paragraph": "The ICO is the UK's independent authority set up to uphold information rights in the public interest, promoting openness by public bodies and data privacy for individuals. The ICO has the power to enforce the Data Protection Legislation, investigate breaches and commence legal proceedings. Under Part 6 of the UK GDPR Act, there are two tiers of penalty that shall be levied on an enterprise for an infringement or violation of Part 3 of the Act - the higher maximum and the standard maximum. Higher Maximum Penalty - The higher maximum amount, is E17.5 million or 4% of the total annual worldwide turnover in the preceding financial year, whichever is higher. In practice, the higher maximum amount can apply to any failure to comply with any of the data protection principles, any rights an individual may have under Part 3 or in relation to any transfers of data to third countries. Standard Maximum Penalty -If there is an infringement of other provisions, such as administrative requirements of the legislation, the standard maximum amount will apply, which is \u00a38.7 million or 2% of the total annual worldwide turnover in the preceding financial year, whichever is higher.",
+        "summary": "The ICO is the UK's independent authority enforcing data protection legislation, with the power to investigate breaches, commence legal proceedings, and impose penalties on enterprises.",
+        "keywords": [
+            "Information Commissioner's Office",
+            "Data Protection Legislation",
+            "Breath Penalties",
+            "ICO Enforcement"
+        ]
+    },
+    {
+        "topic_name": "Maximum Fines Leveled by ICO",
+        "full_paragraph": "Maximum fines levied by ICO: In July 2021, Amazon was hit with a \u00ac746 million fine for violating the GDPR. It was found to be tracking user data without acquiring appropriate consent from users or providing the means to opt out from this tracking - resulting in Amazon being hit with the largest GDPR fine to date. In September 2022, the Ireland's DPC 0ssued a \u00ac405 million fine to Meta Ireland concerning the lawfulness of processing children's personal data in accordance with the legal bases of performance of a contract and legitimate interest. Meta failed to take measures to provide child users with information using clear and plain language, lacked appropriate technical and organisational measures, and failed to conduct a DPIA. In January 2023, the Ireland DPC issued a \u00ac390 million fine to Meta lreland in connection to its Facebook and Instagram services. Meta changes its Terms of service, changing the legal basis from consent to contract and asked its users to accept new terms to access their accounts, otherwise the services would not be available to them. The DPC considered Meta violated the transparency principles. In November 2022, the Ireland DPC issued a \u00ac265 million fine to Meta Ireland after personal data was found on an online hacking forum. The DPC noted the infringement of Article 25 (1) and 25(20 of GDPR (i.e. Data Protection by Design and Default). In September 2021, Ireland's Data Protection Commission fined WhatsApp with this \u00ac225 million GDPR penalty after claiming that the messaging service had failed to properly explain its data processing practices in its privacy notice. The Irish DPA said that WhatsApp's somewhat opaque privacy notice was at fault here-the company should have provided privacy information in an easily accessible format using language its users could understand. In December 2021, the French DPA (the CNIL) imposed a \u00ac150 million penalty on Google and \u00ac60 million penalty on Facebook (now Meta) for violations of French rules on the use of cookies. The CNIL's investigations concluded that the websites offered an easy way to consent to the use of cookies immediately after accessing the websites, but did not provide an equally easy way to refuse the use of cookies. Users had to select multiple options to refuse cookies, but only one option to provide consent to the use of all cookies. The CNIL also concluded that Facebook provided unclear and confusing instructions to users on how to refuse cookies.",
+        "summary": "The ICO has levied significant fines on companies for GDPR violations, including Amazon, Meta, WhatsApp, Google, and Facebook, highlighting the importance of data protection compliance.",
+        "keywords": [
+            "ICO Fines",
+            "GDPR Violations",
+            "Meta",
+            "Facebook",
+            "Google",
+            "WhatsApp"
+        ]
+    },
+    {
+        "topic_name": "Privacy Notice",
+        "full_paragraph": "Appendix 1-Privacy Notice In this Privacy Notice: Data Protection Legislation means the General Data Protection Regulation (\"GDPR\") and UK Data Protection Act 2018; together with all other applicable and national implementing legislation relating to privacy or data protection; and where we use the terms \"personal data', \"data subject\", \"controller\", \"processor\" and \"process\" (and its derivatives), such terms shall have the meanings given to them in the Data Protection Legislation. INTRODUCTION ICICI Bank UK PLC (ICICI Bank) is committed to keeping your personal data private. We shall process any personal data we collect from you in accordance with Data Protection Legislation and the provisions of this Privacy Notice. Please read the following carefully to understand our views and practices regarding your personal data and how we will treat it.",
+        "summary": "ICICI Bank is committed to keeping personal data private and will process data in accordance with Data Protection Legislation and the provisions of this Privacy Notice.",
+        "keywords": [
+            "Data Protection Legislation",
+            "Data Privacy",
+            "ICICI Bank",
+            "Privacy Notice"
+        ]
+    },
+    {
+        "topic_name": "Data Controller",
+        "full_paragraph": "DATA CONTROLLER For the purpose of the GDPR ICICI Bank is the data controller of your information. This means that we are responsible for deciding how we hold and use your personal data. We are required under Data Protection Legislation to notify you of the information contained in this Privacy Notice.",
+        "summary": "ICICI Bank is the data controller, responsible for deciding how to hold and use personal data in accordance with Data Protection Legislation.",
+        "keywords": [
+            "Data Controller",
+            "ICICI Bank",
+            "Data Protection Legislation",
+            "Personal Data"
+        ]
+    },
+    {
+        "topic_name": "Data Protection Officer",
+        "full_paragraph": "DATA PROTECTION OFFICER We have appointed a Data Protection Officer (DPO) to oversee compliance with this Privacy Notice. If you have any questions about this Privacy Notice or how we handle your personal data, please contact the DPO at the contact details set out below. Ms Nalini Modi, The Data Protection Officer, ICICI Bank UK PLC, One Thomas More Square, London, E1W 1YN.",
+        "summary": "ICICI Bank has appointed a Data Protection Officer to oversee compliance with this Privacy Notice, responsible for handling personal data-related inquiries.",
+        "keywords": [
+            "Data Protection Officer",
+            "DPO",
+            "ICICI Bank",
+            "Personal Data"
+        ]
+    },
+    {
+        "topic_name": "Collecting Information from You",
+        "full_paragraph": "COLLECTING INFORMATION FROM YOU ICICI Bank will collect and process your personal data you provide us through application forms, our website, face-to-face and electronic communication (including telephone conversations) in order to provide our services to you.",
+        "summary": "ICICI Bank collects and processes personal data from various sources, including application forms, websites, and electronic communication, to provide services.",
+        "keywords": [
+            "Personal Data",
+            "ICICI Bank",
+            "Data Collection"
+        ]
+    },
+    {
+        "topic_name": "Kind of Information We Hold About You",
+        "full_paragraph": "THE KIND OF INFORMATION WE HOLD ABOUT YOU We may collect, store, and use the following categories of personal data about you: - Personal contact details such as name, title, addresses, telephone numbers, and personal email addresses. - Date of birth - Gender - Employment status and salary - Marital status and dependants - Financial information",
+        "summary": "ICICI Bank may collect, store, and use the following personal data categories about you: personal contact details, employment status, salary, marital status, dependants, and financial information.",
+        "keywords": [
+            "Personal Data",
+            "ICICI Bank",
+            "Data Categories"
+        ]
+    }
+]
