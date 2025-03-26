@@ -1,0 +1,826 @@
+[
+    {
+        "heading": "3 Data Protection Policy",
+        "bank_context": "3 Data Protection Policy",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is the purpose of the Data Protection Policy?",
+                "bank_answer": "The Data Protection Policy outlines the measures and procedures the bank implements to safeguard personal data and ensure compliance with data protection regulations.",
+                "vendor_answer": "The Merchant Data Processing Notice explains how personal data is collected and used to procure Card Processing Services."
+            },
+            {
+                "question": "How does the policy address data sharing?",
+                "bank_answer": "The policy details the bank's protocols for sharing data with authorized entities to ensure security and regulatory compliance.",
+                "vendor_answer": "The policy allows for data sharing with Credit Reference Agencies, Fraud Prevention Agencies, Law Enforcement, and other authorized entities."
+            },
+            {
+                "question": "Who is responsible for enforcing the Data Protection Policy?",
+                "bank_answer": "The bank's compliance and data protection teams are responsible for enforcing the Data Protection Policy.",
+                "vendor_answer": "The vendor's data protection and compliance teams enforce the Merchant Data Processing Notice and related policies."
+            },
+            {
+                "question": "What types of data are covered under the Data Protection Policy?",
+                "bank_answer": "The policy covers all personal data collected, processed, and stored by the bank, including customer and employee information.",
+                "vendor_answer": "The policy covers personal data provided by individuals to procure Card Processing Services."
+            },
+            {
+                "question": "How does the policy ensure compliance with data protection laws?",
+                "bank_answer": "The policy includes measures such as data encryption, access controls, and regular audits to ensure compliance with data protection laws.",
+                "vendor_answer": "The policy ensures compliance by outlining clear procedures for data collection, use, and sharing in accordance with applicable laws."
+            }
+        ]
+    },
+    {
+        "heading": "3.1 Introduction",
+        "bank_context": "3.1 Introduction\nThe Data Protection Policy forms a part of the Data Protection Manual and outlines the  requirements of data protection legislation and associated\nregulations including the UK  General Data Protection Regulation (\"Data Protection Legislation\") and how to ensure  ICICI Bank remains c...",
+        "vendor_context": "",
+        "qa_pairs": "[\n    {\n        \"question\": \"What is the purpose of the Data Protection Policy?\",\n        \"bank_answer\": \"The Data Protection Policy outlines the requirements of data protection legislation and associated regulations, including the UK General Data Protection Regulation, and ensures ICICI Bank remains compliant with it.\",\n        \"vendor_answer\": \"\"\n    },\n    {\n        \"question\": \"Where can additional guidance be sought if the policy does not provide sufficient clarity?\",\n        \"bank_answer\": \"Additional guidance should be sought from ICICI Bank's Data Protection Officer (DPO) if the policy does not provide sufficient clarity for a specific situation.\",\n        \"vendor_answer\": \"\"\n    },\n    {\n        \"question\": \"Which regulation is specifically mentioned in the Data Protection Policy?\",\n        \"bank_answer\": \"The UK General Data Protection Regulation (Data Protection Legislation) is specifically mentioned in the Data Protection Policy.\",\n        vendor_answer: \"\"\n    },\n    {\n        question: What document does this section belong to?\n       , bank answer : This section belongs to The DataProtectionManual.\n       , vendor answer : \n   }\n]"
+    },
+    {
+        "heading": "3.2 Data Protection Terminology",
+        "bank_context": "3.2 Data Protection Terminology\nA number of terms in this Policy have strict meanings under Data Protection Legislation,  and where these terms are used in this document they should be\nread as defined by Data  Protection Legislation.\n\nData subjects for the purpose of this Policy include all living i...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is the definition of a data subject according to the policy?",
+                "bank_answer": "Data subjects for the purpose of this Policy include all living individuals about whom we hold personal data. A data subject need not be a UK national or resident.",
+                "vendor_answer": "The Merchant Data Processing Notice does not explicitly define 'data subject,' but it refers to individuals who provide Personal Data to procure Card Processing Services."
+            },
+            {
+                "question": "What legal rights do data subjects have under the policy?",
+                "bank_answer": "All data subjects have legal rights in relation to their personal data.",
+                "vendor_answer": "The Vendor Policy does not explicitly mention the legal rights of data subjects in the provided context."
+            },
+            {
+                "question": "How are terms related to data protection defined in the policy?",
+                "bank_answer": "Terms related to data protection are defined strictly under Data Protection Legislation, and they should be read as defined by such legislation when used in this document.",
+                "vendor_answer": "The Vendor Policy does not explicitly define data protection terminology in the provided context."
+            },
+            {
+                "question": "Who is responsible for ensuring compliance with data protection terminology in the policy?",
+                "bank_answer": "The Bank Policy implies that the organization is responsible for ensuring compliance with data protection terminology as defined by Data Protection Legislation.",
+                "vendor_answer": "The Vendor Policy does not explicitly state who is responsible for ensuring compliance with data protection terminology in the provided context."
+            },
+            {
+                "question": "What is the scope of personal data covered under the policy?",
+                "bank_answer": "The scope of personal data includes all personal data held about living individuals, regardless of their nationality or residency.",
+                "vendor_answer": "The scope of personal data in the Vendor Policy includes Personal Data collected and used to procure Card Processing Services, as outlined in the Merchant Data Processing Notice."
+            }
+        ]
+    },
+    {
+        "heading": "3.3 Introduction to GDPR",
+        "bank_context": "3.3 Introduction to GDPR\n\nICICI Bank needs to collect and use personal information and sensitive personal information  (see definitions below) about its customers, employees,\nvendors and others with whom it communicates. Personal data must be dealt with in accordance with the Data Protection  Legisl...",
+        "vendor_context": "",
+        "qa_pairs": [
+            {
+                "question": "What is the purpose of GDPR in relation to personal data?",
+                "bank_answer": "GDPR ensures that personal data collected and used by ICICI Bank is handled in accordance with Data Protection Legislation, including information processed via computers, paper files, video, audio, or other formats.",
+                "vendor_answer": "GDPR ensures that personal data collected and used by vendors is handled in compliance with Data Protection Legislation, safeguarding customer, employee, and vendor information across all formats."
+            },
+            {
+                "question": "Who is affected by GDPR compliance at ICICI Bank?",
+                "bank_answer": "GDPR compliance affects customers, employees, vendors, and others with whom ICICI Bank communicates.",
+                "vendor_answer": "GDPR compliance affects vendors, customers, employees, and any other parties involved in data processing activities."
+            },
+            {
+                "question": "What types of personal data are covered under GDPR?",
+                "bank_answer": "GDPR covers personal information and sensitive personal information processed in various formats, including computers, paper files, video, audio, and telephone.",
+                "vendor_answer": "GDPR covers personal and sensitive personal information processed in all formats, such as digital records, paper files, audio, video, and more."
+            },
+            {
+                "question": "How does GDPR apply to digital data processing?",
+                "bank_answer": "GDPR applies to personal data processed digitally, including via email, cookies, IP addresses, and the internet.",
+                "vendor_answer": "GDPR applies to digital data processing, encompassing email, cookies, IP addresses, and internet-based activities."
+            },
+            {
+                "question": "What legislation governs the handling of personal data under GDPR?",
+                "bank_answer": "The handling of personal data under GDPR is governed by Data Protection Legislation.",
+                "vendor_answer": "The handling of personal data under GDPR is governed by Data Protection Legislation."
+            }
+        ]
+    },
+    {
+        "heading": "3.4 Roles & Responsibilities for Data Protection",
+        "bank_context": "3.4 Roles & Responsibilities for Data Protection\nICICI Bank's DPO is Ms. Nalini Modi.\nArticle 39 of GDPR defines the tasks of the data protection officer\"/duties as follows:\n",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "Who is the Data Protection Officer (DPO) at ICICI Bank?",
+                "bank_answer": "ICICI Bank's DPO is Ms. Nalini Modi.",
+                "vendor_answer": "The Vendor Policy Context does not specify a Data Protection Officer for the vendor."
+            },
+            {
+                "question": "What does Article 39 of GDPR define?",
+                "bank_answer": "Article 39 of GDPR defines the tasks and duties of the data protection officer.",
+                "vendor_answer": "The Vendor Policy Context does not mention Article 39 of GDPR or its definitions."
+            },
+            {
+                "question": "Who is referred to as 'you' or 'Merchant' in the Vendor Policy Context?",
+                "bank_answer": "The Bank Policy Context does not define 'you' or 'Merchant'.",
+                "vendor_answer": "In the Vendor Policy Context, 'you' or 'Merchant' refers to individuals who own the business for sole traders, partnerships, and other un-incorporated customers, and to the company and its responsible parties for corporate customers."
+            },
+            {
+                "question": "What entities are referred to as 'we', 'us', and 'our' in the Vendor Policy Context?",
+                "bank_answer": "The Bank Policy Context does not define 'we', 'us', and 'our'.",
+                "vendor_answer": "In the Vendor Policy Context, 'we', 'us', and 'our' refer to one or more of GPN, Global Payments U.K. Ltd, and Group Companies."
+            },
+            {
+                "question": "What is the focus of the 'Roles & Responsibilities for Data Protection' section?",
+                "bank_answer": "The focus is on defining the roles and responsibilities for data protection, including the DPO and their duties under GDPR.",
+                "vendor_answer": "The focus is on defining the roles and responsibilities of the Merchant and the vendor entities in relation to data protection."
+            }
+        ]
+    },
+    {
+        "heading": "3.5 Conditions for Processing Personal Data",
+        "bank_context": "3.5 Conditions for Processing Personal Data\nManaging Personal Data\nAll Personal Data processed by ICICI Bank must be accurate. A record which is itself  inaccurate but which is an accurate record of information obtained\nfrom the Data Subject  or a third party is not necessarily in breach of this pri...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What are the conditions for processing personal data according to ICICI Bank?",
+                "bank_answer": "All Personal Data processed by ICICI Bank must be accurate. A record which is itself inaccurate but which is an accurate record of information obtained from the Data Subject or a third party is not necessarily in breach of this principle, provided the purpose for which it was obtained and processed has been taken into account and reasonable steps taken to ensure its accuracy.",
+                "vendor_answer": "The conditions for processing personal data are not explicitly stated in the provided Vendor Policy Context."
+            },
+            {
+                "question": "Who is responsible for ensuring the accuracy of personal data at ICICI Bank?",
+                "bank_answer": "ICICI Bank is responsible for ensuring that all Personal Data processed is accurate.",
+                "vendor_answer": "The responsibility for ensuring the accuracy of personal data is not explicitly mentioned in the provided Vendor Policy Context."
+            },
+            {
+                "question": "What steps should be taken if a Data Subject notifies inaccuracies in their personal data?",
+                "bank_answer": "If a Data Subject notifies inaccuracies in their personal data, reasonable steps should be taken to ensure its accuracy, considering the purpose for which it was obtained and processed.",
+                "vendor_answer": "The steps to be taken if a Data Subject notifies inaccuracies in their personal data are not detailed in the provided Vendor Policy Context."
+            },
+            {
+                "question": "Does ICICI Bank consider a record accurate if it is an accurate record of information obtained from a third party?",
+                "bank_answer": "Yes, ICICI Bank considers a record accurate if it is an accurate record of information obtained from a third party, provided the purpose for which it was obtained and processed has been taken into account and reasonable steps taken to ensure its accuracy.",
+                "vendor_answer": "The consideration of a record as accurate if obtained from a third party is not addressed in the provided Vendor Policy Context."
+            },
+            {
+                "question": "What is the role of the Data Subject in ensuring the accuracy of their personal data at ICICI Bank?",
+                "bank_answer": "The Data Subject has a role in notifying ICICI Bank of any inaccuracies in their personal data, after which the bank will take reasonable steps to ensure its accuracy.",
+                "vendor_answer": "The role of the Data Subject in ensuring the accuracy of their personal data is not specified in the provided Vendor Policy Context."
+            }
+        ]
+    },
+    {
+        "heading": "3.6 Consent",
+        "bank_context": "3.6 Consent\nIt should be noted that Data Protection Legislation sets a high standard for consent and it  may not always be the easiest or most appropriate lawful basis to\nrely on for processing  personal data.\n\nAny consent obtained must be freely given, specific and informed. The individual giving  ...",
+        "vendor_context": "",
+        "qa_pairs": [
+            {
+                "question": "What is the standard for consent according to Data Protection Legislation?",
+                "bank_answer": "Data Protection Legislation sets a high standard for consent, which may not always be the easiest or most appropriate lawful basis for processing personal data.",
+                "vendor_answer": "Data Protection Legislation sets a high standard for consent, which may not always be the easiest or most appropriate lawful basis for processing personal data."
+            },
+            {
+                "question": "What are the requirements for obtaining valid consent?",
+                "bank_answer": "Consent must be freely given, specific, informed, and involve an unambiguous indication of agreement through a clear, affirmative action.",
+                "vendor_answer": "Consent must be freely given, specific, informed, and involve an unambiguous indication of agreement through a clear, affirmative action."
+            },
+            {
+                "question": "What must be ensured when relying on consent for processing personal data?",
+                "bank_answer": "When relying on consent, the data subject must be notified of their right to withdraw consent.",
+                "vendor_answer": "When relying on consent, the data subject must be notified of their right to withdraw consent."
+            },
+            {
+                "question": "Is consent always the most appropriate lawful basis for processing personal data?",
+                "bank_answer": "No, consent may not always be the easiest or most appropriate lawful basis for processing personal data.",
+                "vendor_answer": "No, consent may not always be the easiest or most appropriate lawful basis for processing personal data."
+            },
+            {
+                "question": "What does 'unambiguous indication of agreement' mean in the context of consent?",
+                "bank_answer": "An unambiguous indication of agreement means the individual must clearly and affirmatively express their consent.",
+                "vendor_answer": "An unambiguous indication of agreement means the individual must clearly and affirmatively express their consent."
+            }
+        ]
+    },
+    {
+        "heading": "3.7 Fair and lawful processing",
+        "bank_context": "3.7 Fair and lawful processing\nAs part of ICICI Bank's obligation to act 'fairly' under the GDPR, the data subject must be  informed about how a data controller processes their personal\ndata, in a way that is free  of charge, concise, transparent, intelligible and easily accessible. It might be writ...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is the primary obligation of ICICI Bank under GDPR regarding data processing?",
+                "bank_answer": "ICICI Bank is obligated to act 'fairly' under the GDPR by informing the data subject about how their personal data is processed, in a way that is free of charge, concise, transparent, intelligible, and easily accessible.",
+                "vendor_answer": "The vendor policy does not explicitly address ICICI Bank's obligations under GDPR regarding data processing."
+            },
+            {
+                "question": "How should the information about data processing be provided to the data subject?",
+                "bank_answer": "The information should be provided in a way that is free of charge, concise, transparent, intelligible, and easily accessible, often through a privacy notice written in clear and plain language.",
+                "vendor_answer": "The vendor policy does not specify how information about data processing should be provided to the data subject."
+            },
+            {
+                "question": "Are there any exemptions to the obligation to inform data subjects about data processing?",
+                "bank_answer": "Yes, there are certain exemptions from the obligation to inform data subjects about data processing, such as when the data subject already has the information.",
+                "vendor_answer": "The vendor policy does not mention any exemptions to the obligation to inform data subjects about data processing."
+            },
+            {
+                "question": "What is the most common way to provide information about data processing to the data subject?",
+                "bank_answer": "The most common way to provide this information is through a privacy notice.",
+                "vendor_answer": "The vendor policy does not specify the most common way to provide information about data processing to the data subject."
+            },
+            {
+                "question": "What does 'fair and lawful processing' entail under GDPR?",
+                "bank_answer": "Fair and lawful processing under GDPR entails informing the data subject about how their personal data is processed in a manner that is free of charge, concise, transparent, intelligible, and easily accessible.",
+                "vendor_answer": "The vendor policy does not define or elaborate on what 'fair and lawful processing' entails under GDPR."
+            }
+        ]
+    },
+    {
+        "heading": "3.8 Your responsibilities",
+        "bank_context": "3.8 Your responsibilities\nEach member of Staff agrees that they will:\n-\ncomply with the data protection principles as set out above at all times when accessing  or otherwise processing personal data of which lCICI Bank\nis a data controller in the  course of their employment;\n-\napply as relevant all ...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\nGPN may share with CRAs the details of how you...",
+        "qa_pairs": [
+            {
+                "question": "What are the responsibilities of staff regarding data protection?",
+                "bank_answer": "Each member of Staff agrees that they will comply with the data protection principles, apply relevant data protection obligations, keep personal data confidential, and process personal data as required by ICICI Bank.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and GPN may share details of how you manage card processing services with CRAs."
+            },
+            {
+                "question": "What must staff do to ensure compliance with data protection principles?",
+                "bank_answer": "Staff must comply with the data protection principles at all times when accessing or processing personal data of which ICICI Bank is a data controller.",
+                "vendor_answer": "The Merchant Data Processing Notice outlines the collection and use of Personal Data, and GPN may share details of card processing services management with CRAs."
+            },
+            {
+                "question": "How should staff handle personal data confidentiality?",
+                "bank_answer": "Staff must keep personal data confidential to the extent required by ICICI Bank.",
+                "vendor_answer": "The Merchant Data Processing Notice details the handling of Personal Data, and GPN may share information about card processing services with CRAs."
+            },
+            {
+                "question": "What obligations do staff have regarding ICICI Bank's personal data?",
+                "bank_answer": "Staff must apply all relevant data protection obligations required by ICICI Bank in respect of ICICI Bank's personal data.",
+                "vendor_answer": "The Merchant Data Processing Notice explains the collection and use of Personal Data, and GPN may share details of card processing services with CRAs."
+            },
+            {
+                "question": "What is the role of staff in processing personal data?",
+                "bank_answer": "Staff must process personal data in accordance with the data protection principles and obligations set by ICICI Bank.",
+                "vendor_answer": "The Merchant Data Processing Notice describes the collection and use of Personal Data, and GPN may share information about card processing services with CRAs."
+            }
+        ]
+    },
+    {
+        "heading": "3.9 Cookies",
+        "bank_context": "3.9 Cookies\nCookies, IP addresses or similar devices must not be used unless the customer or the user  of ICICI Bank's website:",
+        "vendor_context": "",
+        "qa_pairs": [
+            {
+                "question": "What is the policy regarding the use of cookies on ICICI Bank's website?",
+                "bank_answer": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website...",
+                "vendor_answer": "..."
+            },
+            {
+                "question": "Are there any restrictions on the use of cookies by ICICI Bank?",
+                "bank_answer": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website...",
+                "vendor_answer": "..."
+            },
+            {
+                "question": "Under what conditions can cookies be used on ICICI Bank's website?",
+                "bank_answer": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website...",
+                "vendor_answer": "..."
+            },
+            {
+                "question": "What does ICICI Bank's policy say about the use of IP addresses and similar devices?",
+                "bank_answer": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website...",
+                "vendor_answer": "..."
+            },
+            {
+                "question": "Is there a specific requirement for using cookies on ICICI Bank's website?",
+                "bank_answer": "Cookies, IP addresses or similar devices must not be used unless the customer or the user of ICICI Bank's website...",
+                "vendor_answer": "..."
+            }
+        ]
+    },
+    {
+        "heading": "3.10 Marketing",
+        "bank_context": "3.10 Marketing\nThe customer must be given the opportunity to opt out of receiving marketing by the  Bank, Group and third parties. This should be by way of an opt\nout/opt in section on an  application form and included in the promotional messages sent by the Bank. In addition,\ncustomers may be remin...",
+        "vendor_context": "",
+        "qa_pairs": [
+            {
+                "question": "How can customers opt out of receiving marketing from the Bank?",
+                "bank_answer": "Customers can opt out by using the opt out/opt in section on an application form or through promotional messages sent by the Bank.",
+                "vendor_answer": "The vendor policy does not specify the opt-out process for marketing communications."
+            },
+            {
+                "question": "What guidance must employees consider for direct marketing by email?",
+                "bank_answer": "Employees must consider the UK ICO guidance on direct marketing.",
+                "vendor_answer": "The vendor policy does not mention specific guidance for direct marketing by email."
+            },
+            {
+                "question": "Are customers reminded about their marketing preferences regularly?",
+                "bank_answer": "Yes, customers may be reminded regularly in line with the Banking Conduct Regime (PSR & BCOBs).",
+                "vendor_answer": "The vendor policy does not address regular reminders for marketing preferences."
+            },
+            {
+                "question": "Is there an opt-out option for marketing by third parties?",
+                "bank_answer": "Yes, customers must be given the opportunity to opt out of marketing by the Bank, Group, and third parties.",
+                "vendor_answer": "The vendor policy does not specify an opt-out option for third-party marketing."
+            },
+            {
+                "question": "Where is the opt-out section typically included?",
+                "bank_answer": "The opt-out section is typically included on an application form and in promotional messages sent by the Bank.",
+                "vendor_answer": "The vendor policy does not specify where the opt-out section is included."
+            }
+        ]
+    },
+    {
+        "heading": "3.11 Internal Processing Record",
+        "bank_context": "3.11 Internal Processing Record\n\nThe GDPR replaces the obligation for data controllers to notify the ICO of their processing activities with a mandatory requirement for the maintenance of\ninternal records of data  processing activities by both the data controllers and processors.\nThe internal proces...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\nGPN may share with CRAs the details of how you...",
+        "qa_pairs": "[\n    {\n        \"question\": \"What is the purpose of maintaining an internal processing record?\",\n        \"bank_answer\": \"The purpose of maintaining an internal processing record is to comply with GDPR requirements, which mandate data controllers and processors to keep detailed records of their data processing activities.\",\n        \"vendor_answer\": \"The purpose of the Merchant Data Processing Notice is to outline how Personal Data is collected and used for procuring Card Processing Services.\"\n    },\n    {\n        \"question\": \"What details should be included in the internal processing record?\",\n        \"bank_answer\": \"The internal processing record should include details of processing activities, lawful grounds of processing, categories of personal data and data subjects, and details of any recipients of personal data.\",\n        \"vendor_answer\": null\n    },\n    {\n        \"question\": \"Who is responsible for maintaining the internal processing record under GDPR?\",\n        \"bank_answer\": \"Both data controllers and processors are responsible for maintaining the internal processing record under GDPR.\",\n        vendor_answer: null\n    },\n    {\n        question: What information does GPN share with CRAs?\n,\n bank answer: null,\n vendor answer: GPN may share with CRAs the details of how you manage any card processing services.\n},\n{\n question: What happens if there is a default in repayment according to GPN s policy?\n,\n bank answer: null,\n vendor answer: If GPN makes demands for repayment following any default by you and you fail to repay the sum due in full or make (and adhere to) acceptable proposals for repayment, further actions may be taken.\n}\n]"
+    },
+    {
+        "heading": "3.12 Data Protection Impact Assessment (DPIA)",
+        "bank_context": "3.12 Data Protection Impact Assessment (DPIA)\nAs per GDPR, DPIA should be done out before carrying out processing likely to result in  high risk to individuals' interests. This is a key element of the\nfocus on accountability and  data protection by design, and a more risk-based approach to complianc...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is the purpose of a Data Protection Impact Assessment (DPIA)?",
+                "bank_answer": "The purpose of a DPIA is to assess and mitigate high risks to individuals' interests before carrying out processing, as required by GDPR.",
+                "vendor_answer": "The purpose of a DPIA is not explicitly mentioned in the Vendor Policy Context."
+            },
+            {
+                "question": "When should a DPIA be conducted according to the Bank Policy?",
+                "bank_answer": "A DPIA should be conducted when there is a change in processes, adoption of new technology, launch of a new product, or analysis of individual behavior or account activities.",
+                "vendor_answer": "The Vendor Policy Context does not specify when a DPIA should be conducted."
+            },
+            {
+                "question": "What is the focus of a DPIA in the context of GDPR?",
+                "bank_answer": "The focus of a DPIA in the context of GDPR is on accountability, data protection by design, and a risk-based approach to compliance.",
+                "vendor_answer": "The Vendor Policy Context does not discuss the focus of a DPIA in the context of GDPR."
+            },
+            {
+                "question": "Does the Vendor Policy mention DPIA requirements?",
+                "bank_answer": "The Bank Policy Context does not address the Vendor Policy's mention of DPIA requirements.",
+                "vendor_answer": "The Vendor Policy Context does not mention DPIA requirements."
+            },
+            {
+                "question": "What entities does the Vendor Policy mention for data sharing?",
+                "bank_answer": "The Bank Policy Context does not address the entities mentioned for data sharing in the Vendor Policy.",
+                "vendor_answer": "The Vendor Policy mentions data sharing with Credit Reference Agencies (CRA), Fraud Prevention Agencies, Law Enforcement, Debt Recovery Agencies, the Card Schemes, and others."
+            }
+        ]
+    },
+    {
+        "heading": "3.13 Records retention",
+        "bank_context": "3.13 Records retention\nPersonal Data should not be kept for longer than is necessary for the purpose for which it  was being processed. Personal Data records should be\nperiodically reviewed to assess  whether it is necessary to continue storing the personal data. Following the storage  limitation pr...",
+        "vendor_context": "",
+        "qa_pairs": [
+            {
+                "question": "How long should Personal Data be retained according to the Bank's policy?",
+                "bank_answer": "Personal Data should not be kept for longer than is necessary for the purpose for which it was being processed.",
+                "vendor_answer": "Personal Data should not be kept for longer than is necessary for the purpose for which it was being processed."
+            },
+            {
+                "question": "What is the Bank's approach to reviewing Personal Data records?",
+                "bank_answer": "Personal Data records should be periodically reviewed to assess whether it is necessary to continue storing the personal data.",
+                "vendor_answer": "Personal Data records should be periodically reviewed to assess whether it is necessary to continue storing the personal data."
+            },
+            {
+                "question": "Which principle does the Bank follow regarding the retention of Personal Data?",
+                "bank_answer": "The Bank follows the storage limitation principle as stated by the ICO.",
+                "vendor_answer": "The Bank follows the storage limitation principle as stated by the ICO."
+            },
+            {
+                "question": "What guidance does the Bank follow for deleting Personal Data?",
+                "bank_answer": "The Bank follows the ICO guidance on 'Deleting Personal Data'.",
+                "vendor_answer": "The Bank follows the ICO guidance on 'Deleting Personal Data'."
+            },
+            {
+                "question": "How often should the retention of Personal Data be reviewed according to the Bank?",
+                "bank_answer": "The Bank recommends reviewing the retention of personal data at regular intervals.",
+                "vendor_answer": "The Bank recommends reviewing the retention of personal data at regular intervals."
+            }
+        ]
+    },
+    {
+        "heading": "3.14 Security and confidentiality",
+        "bank_context": "3.14 Security and confidentiality\nThe safe handling of Data is essential to ICICI Bank's continuing operation, particularly as  the business expands. The modern business environment\nrequires ever more robust  systems to ensure the security of Personal Data, and the implementation of such systems is ...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is the importance of data security according to the Bank Policy?",
+                "bank_answer": "The safe handling of Data is essential to ICICI Bank's continuing operation, particularly as the business expands. It is vital to ensure the security of Personal Data to protect the interests of the business, its employees, and its customers.",
+                "vendor_answer": "The Vendor Policy does not explicitly address the importance of data security in the provided context."
+            },
+            {
+                "question": "Who is responsible for ensuring data security in the Bank Policy?",
+                "bank_answer": "The Bank has an obligation to ensure that Personal Data is kept secure.",
+                "vendor_answer": "The Vendor Policy does not specify responsibility for data security in the provided context."
+            },
+            {
+                "question": "What does the Bank Policy state about the modern business environment?",
+                "bank_answer": "The modern business environment requires ever more robust systems to ensure the security of Personal Data.",
+                "vendor_answer": "The Vendor Policy does not discuss the modern business environment in the provided context."
+            },
+            {
+                "question": "Who does 'you' or 'Merchant' refer to in the Vendor Policy?",
+                "bank_answer": "The Bank Policy does not define 'you' or 'Merchant'.",
+                "vendor_answer": "In the Vendor Policy, 'you' or 'Merchant' refers to the individuals who own the business for sole traders, partnerships, and other un-incorporated customers, and to the company and (if applicable) the directors, officers, shareholders, and other responsible parties for corporate customers."
+            },
+            {
+                "question": "What entities do 'we', 'us', and 'our' refer to in the Vendor Policy?",
+                "bank_answer": "The Bank Policy does not define 'we', 'us', or 'our'.",
+                "vendor_answer": "In the Vendor Policy, 'we', 'us', and 'our' refer to one or more of GPN, Global Payments U.K. Ltd, and Group Companies."
+            }
+        ]
+    },
+    {
+        "heading": "3.15 Outsourcing/Third Party Processors",
+        "bank_context": "3.15 Outsourcing/Third Party Processors\nDue diligence should be undertaken by the relevant business owner before using third  parties, to ensure that adequate data protection controls are in place.\nRelationships with third parties should be clearly defined by a contract which states who is  a data c...",
+        "vendor_context": "You authorise GPN to engage any person as a Sub-Processor for the processing of Personal Data. We will inform  you of any intended changes concerning the addition or replacement of Sub-Processors, thereby giving you the  opportunity to object to such changes. If you object to such a change and GPN i...",
+        "qa_pairs": [
+            {
+                "question": "What due diligence is required before using third parties according to the bank policy?",
+                "bank_answer": "Due diligence should be undertaken by the relevant business owner before using third parties, to ensure that adequate data protection controls are in place.",
+                "vendor_answer": "You authorise GPN to engage any person as a Sub-Processor for the processing of Personal Data."
+            },
+            {
+                "question": "How should relationships with third parties be defined according to the bank policy?",
+                "bank_answer": "Relationships with third parties should be clearly defined by a contract which states who is a data controller and who is a data processor, and should set out legal obligations with regard to ownership of the personal data during and at the end of the relationship.",
+                "vendor_answer": "We will inform you of any intended changes concerning the addition or replacement of Sub-Processors, thereby giving you the opportunity to object to such changes."
+            },
+            {
+                "question": "What is the bank's requirement regarding data protection legislation in outsourcing?",
+                "bank_answer": "Data Protection Legislation is very important in ensuring that third parties comply with the necessary data protection controls.",
+                "vendor_answer": "If you object to such a change and GPN is not reasonably able to make such adjustments to remove the objection, you will be entitled to terminate this Agreement by giving not less than one (1) months’ written notice to that effect to GPN."
+            },
+            {
+                "question": "What should a contract with a third party specify according to the bank policy?",
+                "bank_answer": "A contract with a third party should specify who is a data controller and who is a data processor, and should set out legal obligations with regard to ownership of the personal data during and at the end of the relationship.",
+                "vendor_answer": "You authorise GPN to engage any person as a Sub-Processor for the processing of Personal Data."
+            },
+            {
+                "question": "What happens if a customer objects to changes in Sub-Processors according to the vendor policy?",
+                "bank_answer": "The bank policy does not address objections to changes in Sub-Processors.",
+                "vendor_answer": "If you object to such a change and GPN is not reasonably able to make such adjustments to remove the objection, you will be entitled to terminate this Agreement by giving not less than one (1) months’ written notice to that effect to GPN."
+            }
+        ]
+    },
+    {
+        "heading": "3.16 Appropriate Safeguards & Model Contract Clauses",
+        "bank_context": "3.16 Appropriate Safeguards & Model Contract Clauses\nIf the transfer of personal data outside the UK is to a country which is not on the ICO or UK  'adequacy regulations' that provide adequate protection for the\nrights of the data then  ICICI Bank may be able to comply with Data Protection Legislati...",
+        "vendor_context": "GPN will ensure that any individual authorised to process Personal Data is subject to appropriate confidentiality  obligations and comply with this clause 18.4.\n\nIf GPN appoints a Sub-Processor, GPN will put a written contract in place between GPN and the Sub-Processor that  specifies the Sub-Proces...",
+        "qa_pairs": "```json\n[\n    {\n        \"question\": \"What safeguards are required for transferring personal data outside the UK to a country not on the ICO or UK adequacy regulations?\",\n        \"bank_answer\": \"ICICI Bank may comply with Data Protection Legislation by putting adequate safeguards in place, such as Standard Contractual Clauses (SCCs) or model contract clauses.\",\n        \"vendor_answer\": \"GPN will ensure that any individual authorized to process Personal Data is subject to appropriate confidentiality obligations and comply with clause 18.4.\"\n    },\n    {\n        \"question\": \"How does ICICI Bank ensure compliance with Data Protection Legislation for international data transfers?\",\n        \"bank_answer\": \"ICICI Bank ensures compliance by implementing adequate safeguards like Standard Contractual Clauses (SCCs) or model contract clauses for transfers to countries not on the ICO or UK adequacy regulations.\",\n        \"vendor_answer\": \"GPN ensures compliance by imposing appropriate confidentiality obligations on individuals processing Personal Data and by using written contracts with Sub-Processors.\"\n    },\n    {\n        \"question\": \"What measures does GPN take when appointing a Sub-Processor?\",\n        \"bank_answer\": \"ICICI Bank does not address Sub-Processor measures in the provided context.\",\n        \"vendor_answer\": \"GPN puts a written contract in place with the Sub-Processor, specifying processing activities and imposing terms similar to those in clause 18, while remaining liable for the Sub-Processor's performance.\"\n    },\n    {\n        \"question\": \"What are Standard Contractual Clauses (SCCs) used for?\",\n        \"bank_answer\": \"Standard Contractual Clauses (SCCs) are used as adequate safeguards to comply with Data Protection Legislation for transferring personal data outside the UK to countries not on the ICO or UK adequacy regulations.\",\n        \"vendor_answer\": \"GPN does not explicitly mention Standard Contractual Clauses (SCCs) in the provided context.\"\n    },\n    {\n        \"question\": \"What is the role of model contract clauses in data protection?\",\n        \"bank_answer\": \"Model contract clauses serve as adequate safeguards to ensure compliance with Data Protection Legislation for international data transfers to countries not on the ICO or UK adequacy regulations.\",\n        \"vendor_answer\": \"GPN does not explicitly mention model contract clauses in the provided context.\"\n    }\n]\n```"
+    },
+    {
+        "heading": "2024 As an eXception, a data subject can instead give their consent to the international transfer  of their personal data. ICICÍ Bank should ensure that such",
+        "bank_context": "2024 As an eXception, a data subject can instead give their consent to the international transfer  of their personal data. ICICÍ Bank should ensure that such\nconsent is freely given, specific and is an informed indication of the data subject's wishes. The consent should be obtained  in writing or in...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is required for a data subject to consent to the international transfer of their personal data?",
+                "bank_answer": "The consent must be freely given, specific, and an informed indication of the data subject's wishes, obtained in writing or in a recordable format.",
+                "vendor_answer": "The context does not provide information on the requirements for a data subject to consent to the international transfer of their personal data."
+            },
+            {
+                "question": "How should ICICÍ Bank obtain consent for the international transfer of personal data?",
+                "bank_answer": "Consent should be obtained in writing or in a format that can be recorded, such as a tick box on an application or order form, accompanied by a description of how the personal data will be handled.",
+                "vendor_answer": "The context does not specify how ICICÍ Bank should obtain consent for the international transfer of personal data."
+            },
+            {
+                "question": "What does the Bank Policy state about the format of consent for data transfer?",
+                "bank_answer": "The consent should be in a format that can be recorded, such as a tick box on an application or order form, and include a description of how the personal data will be dealt with.",
+                "vendor_answer": "The context does not address the format of consent for data transfer as per the Bank Policy."
+            },
+            {
+                "question": "What is the exception mentioned in the 2024 policy regarding data transfer?",
+                "bank_answer": "The exception allows a data subject to give their consent to the international transfer of their personal data.",
+                "vendor_answer": "The context does not mention any exception related to data transfer in the 2024 policy."
+            },
+            {
+                "question": "What does the Bank Policy require regarding the specificity of consent?",
+                "bank_answer": "The consent must be specific, indicating the data subject's wishes clearly and informedly.",
+                "vendor_answer": "The context does not provide information on the specificity of consent as required by the Bank Policy."
+            }
+        ]
+    },
+    {
+        "heading": "3.17 Rights of data subjects",
+        "bank_context": "3.17 Rights of data subjects\nAll data subject requests need to be responded by the Bank within 30 days from the  receipt and without charging a fee. ICO on their website have stated\nthat the organisations should calculate the time limit from the day they receive the request (whether it is a  working...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is the time frame for responding to data subject requests according to the Bank Policy?",
+                "bank_answer": "All data subject requests need to be responded to by the Bank within 30 days from the receipt and without charging a fee.",
+                "vendor_answer": "The Vendor Policy does not specify a time frame for responding to data subject requests."
+            },
+            {
+                "question": "How is the date of receipt of a data subject request treated for calculating the response time?",
+                "bank_answer": "The date of receipt of a request shall be treated as Day 1 for the purpose of calculating 30 days.",
+                "vendor_answer": "The Vendor Policy does not address the treatment of the date of receipt for calculating response time."
+            },
+            {
+                "question": "Does the Bank charge a fee for responding to data subject requests?",
+                "bank_answer": "No, the Bank does not charge a fee for responding to data subject requests.",
+                "vendor_answer": "The Vendor Policy does not mention whether a fee is charged for responding to data subject requests."
+            },
+            {
+                "question": "What does the Vendor Policy state about the collection and use of Personal Data?",
+                "bank_answer": "The Bank Policy does not address the collection and use of Personal Data in the context of the Vendor Policy.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "Does the Vendor Policy mention data sharing with third parties?",
+                "bank_answer": "The Bank Policy does not address data sharing with third parties in the context of the Vendor Policy.",
+                "vendor_answer": "GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organizations."
+            }
+        ]
+    },
+    {
+        "heading": "3.18 Data Subject Access Requests (DSAR)",
+        "bank_context": "3.18 Data Subject Access Requests (DSAR)\nA subject access request is a request by an individual for a copy of the information held  about him on our records. ICICI Bank must provide the requested\ninformation free of  charge unless where the Bank finds the request to be unfounded or excessive under G...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is a Data Subject Access Request (DSAR)?",
+                "bank_answer": "A subject access request is a request by an individual for a copy of the information held about them on our records.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "Is there a charge for processing a DSAR?",
+                "bank_answer": "ICICI Bank must provide the requested information free of charge unless the request is found to be unfounded or excessive under GDPR.",
+                "vendor_answer": "The Merchant Data Processing Notice does not specify any charges for processing DSARs."
+            },
+            {
+                "question": "What guidance has been published regarding DSARs?",
+                "bank_answer": "During October 2020, the ICO has published guidance on handling of DSARs, introducing key changes.",
+                "vendor_answer": "The Merchant Data Processing Notice does not mention any specific guidance published regarding DSARs."
+            },
+            {
+                "question": "Can data subjects raise a DSAR for information on their personal data?",
+                "bank_answer": "Yes, data subjects can raise a DSAR request seeking information on their personal data.",
+                "vendor_answer": "The Merchant Data Processing Notice does not explicitly state whether data subjects can raise a DSAR for information on their personal data."
+            },
+            {
+                "question": "What are the conditions under which a DSAR may be considered unfounded or excessive?",
+                "bank_answer": "The Bank may consider a DSAR unfounded or excessive under GDPR, but specific conditions are not detailed in the provided context.",
+                "vendor_answer": "The Merchant Data Processing Notice does not address the conditions under which a DSAR may be considered unfounded or excessive."
+            }
+        ]
+    },
+    {
+        "heading": "3.19 Complaints and Queries",
+        "bank_context": "3.19 Complaints and Queries\nCustomer data protection complaints are most likely to fall into the following categories:\n➢\nillegal or unfair processing of the customer's data;\n➢\nexcessive information held on the customer;\n➢\ninaccurate or incorrect information held;\n➢\ninformation being retained for lon...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What types of customer data protection complaints are most likely to occur?",
+                "bank_answer": "Customer data protection complaints are most likely to fall into categories such as illegal or unfair processing of the customer's data, excessive information held on the customer, inaccurate or incorrect information held, information being retained for longer than is necessary, delays in responding to Subject Access Requests, or insufficient information being supplied, and requests to cease processing due to the processing causing damage or distress.",
+                "vendor_answer": "The vendor policy does not specify types of customer data protection complaints."
+            },
+            {
+                "question": "How does the bank handle complaints about excessive information held on customers?",
+                "bank_answer": "The bank addresses complaints about excessive information held on customers as part of its data protection policies, ensuring compliance with relevant regulations.",
+                "vendor_answer": "The vendor policy does not address how complaints about excessive information held on customers are handled."
+            },
+            {
+                "question": "What is the bank's approach to inaccurate or incorrect information held on customers?",
+                "bank_answer": "The bank takes complaints about inaccurate or incorrect information held on customers seriously and ensures corrective measures are taken to rectify such issues.",
+                "vendor_answer": "The vendor policy does not specify an approach to handling inaccurate or incorrect information held on customers."
+            },
+            {
+                "question": "How does the bank manage delays in responding to Subject Access Requests?",
+                "bank_answer": "The bank aims to minimize delays in responding to Subject Access Requests and ensures that sufficient information is supplied in compliance with data protection regulations.",
+                "vendor_answer": "The vendor policy does not address how delays in responding to Subject Access Requests are managed."
+            },
+            {
+                "question": "What does the bank do if processing customer data causes damage or distress?",
+                "bank_answer": "If processing customer data causes damage or distress, the bank will consider requests to cease processing and take appropriate action to address the issue.",
+                "vendor_answer": "The vendor policy does not specify actions taken if processing customer data causes damage or distress."
+            }
+        ]
+    },
+    {
+        "heading": "3.20 Data Sharing",
+        "bank_context": "3.20 Data Sharing\nThe Bank abides by the statutory code of practice made under section 121 of the Data  Protection Act 2018 which describes how personal data must be\nshared between  organisations that are controllers. Data sharing can take place in a routine, scheduled way  or on a one-off basis. Sh...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": "```json\n[\n    {\n        \"question\": \"What laws govern data sharing according to the Bank Policy?\",\n        \"bank_answer\": \"The Bank abides by the statutory code of practice made under section 121 of the Data Protection Act 2018 which describes how personal data must be shared between organisations that are controllers.\",\n        \"vendor_answer\": \"The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services.\"\n    },\n    {\n        \"question\": \"What types of data sharing are covered by the Bank Policy?\",\n        \"bank_answer\": \"Data sharing can take place in a routine, scheduled way or on a one-off basis. Sharing data with a Processor is not covered by the Code.\",\n        \"vendor_answer\": \"GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organizations.\"\n    },\n    {\n        \"question\": \"What must be considered when sharing personal or sensitive data according to the Bank Policy?\",\n        \"bank_answer\": \"When considering sharing personal or sensitive data, you must comply with data protection law and assess the risks.\",\n        \"vendor_answer\": \"The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services.\"\n    },\n    {\n        \"question\": \"What organizations does the Vendor Policy mention for data sharing?\",\n        \"bank_answer\": \"The Bank Policy does not specify particular organizations for data sharing.\",\n        \"vendor_answer\": \"GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organizations.\"\n    },\n    {\n        \"question\": \"Is data sharing with processors covered by the Bank Policy?\",\n        \"bank_answer\": \"Sharing data with a Processor is not covered by the Code.\",\n        \"vendor_answer\": \"The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services.\"\n    }\n]\n```"
+    },
+    {
+        "heading": "3.19 Complaints and Queries",
+        "bank_context": "3.19 Complaints and Queries\nCustomer data protection complaints are most likely to fall into the following categories:\n➢\nillegal or unfair processing of the customer's data;\n➢\nexcessive information held on the customer;\n➢\ninaccurate or incorrect information held;\n➢\ninformation being retained for lon...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What types of customer data protection complaints are most likely to occur?",
+                "bank_answer": "Customer data protection complaints are most likely to fall into categories such as illegal or unfair processing of the customer's data, excessive information held on the customer, inaccurate or incorrect information held, information being retained for longer than is necessary, delays in responding to Subject Access Requests, or insufficient information being supplied, and requests to cease processing due to the processing causing damage or distress.",
+                "vendor_answer": "The vendor policy context does not provide specific information on types of customer data protection complaints."
+            },
+            {
+                "question": "How does the bank handle complaints about excessive information held on customers?",
+                "bank_answer": "The bank policy context does not provide specific details on how complaints about excessive information held on customers are handled.",
+                "vendor_answer": "The vendor policy context does not address how complaints about excessive information held on customers are handled."
+            },
+            {
+                "question": "What should customers do if they believe their data is being processed illegally or unfairly?",
+                "bank_answer": "Customers should file a complaint if they believe their data is being processed illegally or unfairly, as this is one of the categories of customer data protection complaints mentioned in the bank policy context.",
+                "vendor_answer": "The vendor policy context does not provide guidance on what customers should do if they believe their data is being processed illegally or unfairly."
+            },
+            {
+                "question": "Are there specific procedures for handling delays in responding to Subject Access Requests?",
+                "bank_answer": "The bank policy context mentions delays in responding to Subject Access Requests as a category of complaint but does not provide specific procedures for handling such delays.",
+                "vendor_answer": "The vendor policy context does not mention any procedures for handling delays in responding to Subject Access Requests."
+            },
+            {
+                "question": "What actions can customers take if the processing of their data causes damage or distress?",
+                "bank_answer": "Customers can request to cease processing if the processing of their data causes damage or distress, as this is one of the categories of customer data protection complaints mentioned in the bank policy context.",
+                "vendor_answer": "The vendor policy context does not provide information on actions customers can take if the processing of their data causes damage or distress."
+            }
+        ]
+    },
+    {
+        "heading": "3.20 Data Sharing",
+        "bank_context": "3.20 Data Sharing\nThe Bank abides by the statutory code of practice made under section 121 of the Data  Protection Act 2018 which describes how personal data must be\nshared between  organisations that are controllers. Data sharing can take place in a routine, scheduled way  or on a one-off basis. Sh...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What laws govern data sharing according to the Bank Policy?",
+                "bank_answer": "The Bank abides by the statutory code of practice made under section 121 of the Data Protection Act 2018.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data."
+            },
+            {
+                "question": "What types of data sharing are mentioned in the Bank Policy?",
+                "bank_answer": "Data sharing can take place in a routine, scheduled way or on a one-off basis.",
+                "vendor_answer": "GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organizations."
+            },
+            {
+                "question": "Is sharing data with a Processor covered by the Bank's Code?",
+                "bank_answer": "Sharing data with a Processor is not covered by the Code.",
+                "vendor_answer": "The Merchant Data Processing Notice does not specifically address sharing data with a Processor."
+            },
+            {
+                "question": "What must be considered when sharing personal or sensitive data according to the Bank Policy?",
+                "bank_answer": "When considering sharing personal or sensitive data, you must comply with data protection law and assess the risks.",
+                "vendor_answer": "The Merchant Data Processing Notice does not explicitly mention considerations for sharing personal or sensitive data."
+            },
+            {
+                "question": "What entities does the Vendor Policy mention for data sharing?",
+                "bank_answer": "The Bank Policy does not specify entities for data sharing beyond the general context of the Data Protection Act 2018.",
+                "vendor_answer": "GPN may exchange information with Credit Reference Agencies (CRA), Fraud Prevention Agencies, Law Enforcement, Debt Recovery Agencies, the Card Schemes, and other organizations."
+            }
+        ]
+    },
+    {
+        "heading": "3.21 Substantial Damage and Distress Claims",
+        "bank_context": "3.21 Substantial Damage and Distress Claims\nICICI Bank will respond within as soon as possible of no later than a month to all claims  made under Article 79 (right to prevent processing likely to cause\ndamage or distress) of  the GDPR. The Data Protection Officer will handle all such claims, with le...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is the maximum time frame ICICI Bank commits to respond to substantial damage and distress claims?",
+                "bank_answer": "ICICI Bank will respond within as soon as possible of no later than a month to all claims made under Article 79 of the GDPR.",
+                "vendor_answer": "The Vendor Policy Context does not specify a time frame for responding to substantial damage and distress claims."
+            },
+            {
+                "question": "Who is responsible for handling substantial damage and distress claims at ICICI Bank?",
+                "bank_answer": "The Data Protection Officer will handle all such claims, with legal input if appropriate.",
+                "vendor_answer": "The Vendor Policy Context does not specify who is responsible for handling substantial damage and distress claims."
+            },
+            {
+                "question": "Under which GDPR article are substantial damage and distress claims addressed by ICICI Bank?",
+                "bank_answer": "Substantial damage and distress claims are addressed under Article 79 of the GDPR.",
+                "vendor_answer": "The Vendor Policy Context does not mention any specific GDPR article related to substantial damage and distress claims."
+            },
+            {
+                "question": "Does the Vendor Policy Context specify any entities responsible for handling substantial damage and distress claims?",
+                "bank_answer": "The Bank Policy Context does not provide information about the Vendor Policy Context.",
+                "vendor_answer": "The Vendor Policy Context does not specify any entities responsible for handling substantial damage and distress claims."
+            },
+            {
+                "question": "Is legal input considered when handling substantial damage and distress claims at ICICI Bank?",
+                "bank_answer": "Yes, legal input is considered if appropriate when handling such claims.",
+                "vendor_answer": "The Vendor Policy Context does not mention whether legal input is considered for handling substantial damage and distress claims."
+            }
+        ]
+    },
+    {
+        "heading": "3.22 Data Protection & Employees",
+        "bank_context": "3.22 Data Protection & Employees\nEmployees ' and other Staff personal data falls within the scope of the GDPR in the same  way as customers' personal data, and therefore all aspects of this\nPolicy apply to ICICI  Bank's employees.\nHR should maintain employee data files and managers should not keep a...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What is the scope of GDPR in relation to employee data at ICICI Bank?",
+                "bank_answer": "Employees' and other Staff personal data falls within the scope of the GDPR in the same way as customers' personal data, and therefore all aspects of this Policy apply to ICICI Bank's employees.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "Who is responsible for maintaining employee data files at ICICI Bank?",
+                "bank_answer": "HR should maintain employee data files and managers should not keep any information on employees other than that which relates to current live issues.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "What type of employee information should managers at ICICI Bank keep?",
+                "bank_answer": "Managers should not keep any information on employees other than that which relates to current live issues (e.g. disciplinary/poor performance/performance appraisal documents).",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "What should all staff, especially line managers, bear in mind regarding employee data at ICICI Bank?",
+                "bank_answer": "All staff, especially line managers, should bear in mind the importance of maintaining the confidentiality and security of employee data.",
+                "vendor_answer": "The Merchant Data Processing Notice sets out how we collect and use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing Services."
+            },
+            {
+                "question": "How does GPN handle data sharing with external agencies?",
+                "bank_answer": "Employees' and other Staff personal data falls within the scope of the GDPR in the same way as customers' personal data, and therefore all aspects of this Policy apply to ICICI Bank's employees.",
+                "vendor_answer": "GPN may exchange information with CRAs, Fraud Prevention Agencies, Law Enforcement and Debt Recovery Agencies, the Card Schemes and other organizations as necessary."
+            }
+        ]
+    },
+    {
+        "heading": "3.23 Notification to the Information Commissioner",
+        "bank_context": "3.23 Notification to the Information Commissioner\nIn order to process Personal Data, each legal entity in ICICI Bank UK must be registered  with the Information Commissioner. Failure to notify is an\noffence, as is any processing not\nincluded in ICICI Bank's Notification. The details of ICICI Bank's ...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is the consequence of failing to notify the Information Commissioner?",
+                "bank_answer": "Failure to notify the Information Commissioner is an offence.",
+                "vendor_answer": "The Vendor Policy Context does not specify consequences for failing to notify the Information Commissioner."
+            },
+            {
+                "question": "Where can the public inspect ICICI Bank's processing details?",
+                "bank_answer": "The details of ICICI Bank's processing are available for public inspection on the Information Commissioner's website http://www.ico.org.uk/esdweb.",
+                "vendor_answer": "The Vendor Policy Context does not provide information on where ICICI Bank's processing details can be inspected."
+            },
+            {
+                "question": "Who must be registered with the Information Commissioner to process Personal Data?",
+                "bank_answer": "Each legal entity in ICICI Bank UK must be registered with the Information Commissioner to process Personal Data.",
+                "vendor_answer": "The Vendor Policy Context does not specify who must be registered with the Information Commissioner to process Personal Data."
+            },
+            {
+                "question": "What is included in ICICI Bank's Notification to the Information Commissioner?",
+                "bank_answer": "ICICI Bank's Notification includes the details of its processing, which are entered in the Information Commissioner's Register of Data Controllers.",
+                "vendor_answer": "The Vendor Policy Context does not provide details on what is included in ICICI Bank's Notification to the Information Commissioner."
+            },
+            {
+                "question": "Is processing not included in ICICI Bank's Notification considered an offence?",
+                "bank_answer": "Yes, any processing not included in ICICI Bank's Notification is considered an offence.",
+                "vendor_answer": "The Vendor Policy Context does not address whether processing not included in ICICI Bank's Notification is considered an offence."
+            }
+        ]
+    },
+    {
+        "heading": "3.24 Data Protection Breaches",
+        "bank_context": "3.24 Data Protection Breaches\nIf you lose or suspect you have lost any confidential information (whether or not  containing personal data), a laptop, blackberry, iPhone, iPad or any other\ndevice that  contains or permits access to any of ICICI Bank's or individuals' confidential information, (whethe...",
+        "vendor_context": "18.1 Merchant Data Processing Notice – The Merchant Data Processing Notice (“Notice”) sets out how we collect and  use your Personal Data, and any individuals who provide us with Personal Data in order to procure Card Processing  Services (“Services”).\n\n18.2 Data Sharing with Credit Reference Agenci...",
+        "qa_pairs": [
+            {
+                "question": "What steps must be taken if a device containing confidential information is lost?",
+                "bank_answer": "You must notify the DPO through a telephone call or an email without any undue delay and under any circumstances not beyond 24 hours.",
+                "vendor_answer": "The Vendor Policy does not specify steps for lost devices containing confidential information."
+            },
+            {
+                "question": "Who should be notified in case of a data protection breach involving confidential information?",
+                "bank_answer": "The DPO (Data Protection Officer) should be notified.",
+                "vendor_answer": "The Vendor Policy does not specify a notification procedure for data protection breaches involving confidential information."
+            },
+            {
+                "question": "Is there a time limit for reporting a suspected loss of confidential information?",
+                "bank_answer": "Yes, the report must be made without any undue delay and under any circumstances not beyond 24 hours.",
+                "vendor_answer": "The Vendor Policy does not mention a time limit for reporting a suspected loss of confidential information."
+            },
+            {
+                "question": "Does the Bank Policy apply to devices not owned by ICICI Bank?",
+                "bank_answer": "Yes, the policy applies to any device that contains or permits access to ICICI Bank's or individuals' confidential information, regardless of ownership.",
+                "vendor_answer": "The Vendor Policy does not address the handling of devices not owned by the vendor."
+            },
+            {
+                "question": "What type of information is covered under the Bank Policy in case of a breach?",
+                "bank_answer": "The policy covers any confidential information, whether or not it contains personal data.",
+                "vendor_answer": "The Vendor Policy focuses on Personal Data and its use in relation to Card Processing Services, but does not explicitly define confidential information in the context of breaches."
+            }
+        ]
+    },
+    {
+        "heading": "3.25 The Information Commissioner's Office (lCO)",
+        "bank_context": "3.25 The Information Commissioner's Office (lCO)\nThe ICO is the UK's independent authority set up to uphold information rights in the public  interest, promoting openness by public bodies and data privacy\nfor individuals. The ICO  has the power to enforce the Data Protection Legislation, investigate...",
+        "vendor_context": "In this clause, for sole traders, partnerships and other un-incorporated customers “you” or “Merchant” means the  individuals who own the business and for corporate customers “you” or “Merchant” means both the company and  (if applicable), the directors, officers, shareholders and other parties resp...",
+        "qa_pairs": [
+            {
+                "question": "What is the role of the Information Commissioner's Office (ICO)?",
+                "bank_answer": "The ICO is the UK's independent authority set up to uphold information rights in the public interest, promoting openness by public bodies and data privacy for individuals.",
+                "vendor_answer": "The vendor policy does not provide information about the role of the Information Commissioner's Office (ICO)."
+            },
+            {
+                "question": "What powers does the ICO have under the UK GDPR Act?",
+                "bank_answer": "The ICO has the power to enforce the Data Protection Legislation, investigate breaches, and commence legal proceedings.",
+                "vendor_answer": "The vendor policy does not mention the powers of the ICO under the UK GDPR Act."
+            },
+            {
+                "question": "What are the penalties for infringements under Part 3 of the UK GDPR Act?",
+                "bank_answer": "Under Part 6 of the UK GDPR Act, there are two tiers of penalty that shall be levied on an enterprise for an infringement or violation of Part 3 of the Act.",
+                "vendor_answer": "The vendor policy does not discuss penalties for infringements under Part 3 of the UK GDPR Act."
+            },
+            {
+                "question": "Who does the term 'Merchant' refer to in the vendor policy?",
+                "bank_answer": "The bank policy does not define the term 'Merchant'.",
+                "vendor_answer": "In the vendor policy, for sole traders, partnerships, and other un-incorporated customers, 'Merchant' means the individuals who own the business. For corporate customers, it means both the company and (if applicable) the directors, officers, shareholders, and other parties responsible for the operation of the business."
+            },
+            {
+                "question": "Who do 'we', 'us', and 'our' refer to in the vendor policy?",
+                "bank_answer": "The bank policy does not define the terms 'we', 'us', and 'our'.",
+                "vendor_answer": "In the vendor policy, 'we', 'us', and 'our' refer to one or more of GPN, Global Payments U.K. Ltd, and Group Companies, unless otherwise stated."
+            }
+        ]
+    }
+]
