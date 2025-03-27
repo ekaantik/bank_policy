@@ -6,7 +6,7 @@ import torch
 import fitz  # PyMuPDF for PDF extraction
 import pandas as pd
 from transformers import AutoModel, AutoTokenizer
-
+from deepseek_control import call_deepseek_api
 # =======================================
 # Configuration and Global Variables
 # =======================================
@@ -168,42 +168,6 @@ def find_vendor_context(text, heading):
     matched = [p for p in paragraphs if any(word in p.lower() for word in words)]
     return "\n\n".join(matched[:3])
 
-# =======================================
-# DeepSeek API Call Function
-# =======================================
-def call_deepseek_api(prompt, max_tokens=800):
-    """
-    Sends a prompt to the DeepSeek API with controlled parameters.
-    Adjust parameters (temperature, top_p, etc.) as needed.
-    """
-    headers = {
-        'Authorization': f'Bearer {DEEPSEEK_API_KEY}',
-        'Content-Type': 'application/json'
-    }
-    data = {
-        "model": "deepseek/deepseek-chat:free",
-        "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": max_tokens,
-        "temperature": 0.7,
-        "top_p": 0.9,
-        "frequency_penalty": 0.8,
-        "presence_penalty": 1.2,
-        "stop": ["END"],
-        "user": "user12345"
-    }
-    response = requests.post(DEEPSEEK_API_URL, headers=headers, json=data)
-    try:
-        res_json = response.json()
-    except Exception as e:
-        print("Failed to decode JSON response:", e)
-        print("Response text:", response.text)
-        return "Error: Unable to decode API response."
-    if 'choices' in res_json:
-        return res_json['choices'][0]['message']['content']
-    else:
-        print("API response missing 'choices' key. Full response:")
-        print(json.dumps(res_json, indent=4))
-        return "Error: API response did not contain choices."
 
 # =======================================
 # Controlled Q&A Generation Using DeepSeek
