@@ -17,14 +17,14 @@ def generate_llm_response(prompt):
     """
     try:
         completion = client.chat.completions.create(
-            model="llama-3.1-8b-instant",#llama3-70b-8192",
+            model="llama3-70b-8192",#llama3-70b-8192",Mixtral-8x7B-32768,llama-3.1-8b-instant
             messages=[{"role": "user", "content": prompt}],
-            temperature=0,              
-            max_tokens=4096,              
-            top_p=1.0,                    
+            temperature=0.05,              
+            max_tokens=1200,              
+            top_p=0.9,                    
             frequency_penalty=0.0,        
             presence_penalty=0.0,         
-            stop=None,                   
+            stop=None,                    # No stop sequence
             #stream=True
         )
         
