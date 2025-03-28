@@ -12,6 +12,9 @@ from config import DEEPSEEK_API_KEY, DEEPSEEK_API_URL, MODEL_NAME
 # =======================================
 # Utility Functions for Embeddings
 # =======================================
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+model = AutoModel.from_pretrained(MODEL_NAME)
+
 def get_embedding(text):
     """
     Convert text into embeddings using the specified transformer model.
