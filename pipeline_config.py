@@ -27,6 +27,12 @@ def get_embedding(text):
 # =======================================
 # Fiss Vector DB Integration (Placeholder)
 # =======================================
+# Fiss Vector DB configuration (placeholder)
+FISS_HOST = "localhost"
+FISS_PORT = 19530  # Change as needed
+FISS_COLLECTION_BANK = "bank_policies"
+FISS_COLLECTION_VENDOR = "vendor_policies"
+
 def connect_to_fiss():
     """
     Connect to the Fiss vector database.
