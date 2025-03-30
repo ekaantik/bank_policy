@@ -1,7 +1,5 @@
+from config import DEEPSEEK_API_URL,DEEPSEEK_API_KEY
 
-# =======================================
-# DeepSeek API Call Function
-# =======================================
 def call_deepseek_api(prompt, max_tokens=800):
     """
     Sends a prompt to the DeepSeek API with controlled parameters.
