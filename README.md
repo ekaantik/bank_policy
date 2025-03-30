@@ -73,7 +73,7 @@ Follow these steps to execute the full workflow:
 
 ### ✅ Step : Run Pipeline
 ```bash
-python pipeline.py
+python pipeline_config.py
 ```
 
 
