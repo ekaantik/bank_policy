@@ -1,6 +1,6 @@
 import json
-import fitz  
 import os
+import docx  
 import tiktoken  
 from llm_model import generate_llm_response
 
@@ -10,65 +10,64 @@ def count_tokens(text):
     """Counts tokens in a given text."""
     return len(tokenizer.encode(text))
 
-def chunk_text(text, max_tokens=3000):
-    """Splits text into chunks while respecting token limits."""
-    words = text.split()
-    chunks = []
-    current_chunk = []
-    current_length = 0
+def extract_text_from_docx(docx_path):
+    """Extracts text from a Word (.docx) file while ensuring no words or sentences are lost."""
+    doc = docx.Document(docx_path)
+    text = []
+    current_paragraph = []
 
-    for word in words:
-        word_length = count_tokens(word)
-        if current_length + word_length > max_tokens:
-            chunks.append(" ".join(current_chunk))
-            current_chunk = [word]
-            current_length = word_length
-        else:
-            current_chunk.append(word)
-            current_length += word_length
+    for para in doc.paragraphs:
+        para_text = para.text.strip()
 
-    if current_chunk:
-        chunks.append(" ".join(current_chunk))
+        if para_text:  # Process only non-empty lines
+            current_paragraph.append(para_text)
 
-    return chunks
+            # If it ends with a punctuation, treat it as a complete paragraph
+            if para_text[-1] in ".!?":
+                text.append(" ".join(current_paragraph))
+                current_paragraph = []  # Reset buffer
 
-def extract_text_from_pdf(pdf_path):
-    """Extracts text from a PDF file."""
-    doc = fitz.open(pdf_path)
-    text = "\n".join(page.get_text("text") for page in doc)
-    return text
+    # Capture any remaining text in buffer (if last paragraph didn't end with punctuation)
+    if current_paragraph:
+        text.append(" ".join(current_paragraph))
+
+    return text  # Ensures all words from the document are included
 
 def extract_json_from_text(response):
-    """Extracts JSON content from LLM response safely."""
+    """Attempts to extract and correct JSON content from LLM response safely."""
     if isinstance(response, dict):  
         return response
 
     if isinstance(response, list) and len(response) > 0 and isinstance(response[0], dict):
         return response[0]  
+
     if isinstance(response, str):  
         try:
             start = response.find("{")
             end = response.rfind("}") + 1
             json_text = response[start:end]
-            return json.loads(json_text)
+
+            # Try to parse JSON
+            parsed_json = json.loads(json_text)
+            return parsed_json
+
         except json.JSONDecodeError:
-            print("⚠️ Warning: LLM response is not valid JSON. Returning raw text.")
-            return {"error": "Invalid JSON", "raw_response": response}
+            print("⚠️ LLM response is not valid JSON. Converting to JSON format.")
+
+            # Attempt to format response as JSON instead of skipping
+            fixed_json = {"error": "Invalid JSON", "raw_response": response}
+            return fixed_json  # Return raw response instead of skipping
 
     print("⚠️ Unexpected response format from LLM. Returning raw text.")
     return {"error": "Unexpected format", "raw_response": response}
 
 def extract_bank_policy(file_path):
-    """Processes a bank policy document (PDF or TXT), splits it into chunks, and extracts structured data."""
-    if file_path.endswith(".pdf"):
-        policy_text = extract_text_from_pdf(file_path)
-    elif file_path.endswith(".txt"):
-        with open(file_path, "r", encoding="utf-8") as f:
-            policy_text = f.read()
+    """Processes a bank policy document (DOCX), extracts structured data without losing words or sentences."""
+    if file_path.endswith(".docx"):
+        chunks = extract_text_from_docx(file_path)
     else:
-        raise ValueError("⚠️ Unsupported file format. Use .txt or .pdf")
+        raise ValueError("⚠️ Unsupported file format. Use .docx only")
 
-    chunks = chunk_text(policy_text, max_tokens=3000)
     structured_data = []
 
     for idx, chunk in enumerate(chunks):
@@ -111,12 +110,14 @@ def extract_bank_policy(file_path):
 
         if response:
             json_data = extract_json_from_text(response)
+
             if json_data and "topics" in json_data:
                 structured_data.extend(json_data["topics"])
             else:
-                print(f"⚠️ Chunk {idx + 1} did not contain valid JSON. Skipping.")
+                print(f"⚠️ Chunk {idx + 1} contained invalid JSON. Logging raw response.")
+                structured_data.append({"error": "Invalid JSON", "chunk_index": idx + 1, "raw_text": chunk})  # Store raw text instead of skipping
 
-    output_path = "data/vendor_policy.json"
+    output_path = "data/bank_policy.json"
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(structured_data, f, indent=4)
@@ -124,5 +125,5 @@ def extract_bank_policy(file_path):
     print(f"✅ Bank policy successfully extracted and saved to {output_path}")
 
 if __name__ == "__main__":
-    file_path = "data\\vendor_policy.pdf"  #change for bank and vendor policy both for extract both
+    file_path = "data/bank_policy.docx"  # Change as needed
     extract_bank_policy(file_path)
