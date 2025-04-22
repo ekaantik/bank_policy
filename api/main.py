@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import json
 from extract_sections import extract_structured_sections, load_docx_text
-from check_compliance import check_compliance
+from check_compliance import check_compliance_with_milvus
 from store_milvus import store_in_milvus
 import logging
 

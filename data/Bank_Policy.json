@@ -1,0 +1,47 @@
+[
+  {
+    "topic_name": "Data Retention Policy",
+    "full_paragraph": "The bank retains customer financial data for 7 years from the date of account closure. Backup data is stored in encrypted form and retained for an additional 3 years.",
+    "keywords": [
+      "data retention",
+      "customer financial data",
+      "account closure"
+    ]
+  },
+  {
+    "topic_name": "Data Security & Encryption",
+    "full_paragraph": "All customer transactions and stored data must use AES-256 encryption. Multi-Factor Authentication (MFA) is required for accessing sensitive customer data.",
+    "keywords": [
+      "data security",
+      "AES-256 encryption",
+      "multi-factor authentication"
+    ]
+  },
+  {
+    "topic_name": "Data Sharing & Third-Party Access",
+    "full_paragraph": "The bank does not share customer financial data with third parties unless required by law or regulatory authorities. Any vendor handling customer data must comply with ISO 27001 security standards.",
+    "keywords": [
+      "data sharing",
+      "third-party access",
+      "ISO 27001"
+    ]
+  },
+  {
+    "topic_name": "Employee Access & Confidentiality",
+    "full_paragraph": "Only authorized bank employees with a security clearance can access customer data. Employees must undergo annual cybersecurity training.",
+    "keywords": [
+      "employee access",
+      "security clearance",
+      "cybersecurity training"
+    ]
+  },
+  {
+    "topic_name": "Incident Response & Reporting",
+    "full_paragraph": "Any security breach must be reported within 12 hours to regulatory authorities. The bank maintains a 24/7 security operations center (SOC) for monitoring.",
+    "keywords": [
+      "incident response",
+      "security breach",
+      "security operations center"
+    ]
+  }
+]
