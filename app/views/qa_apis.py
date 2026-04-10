@@ -1,5 +1,5 @@
 """
-HTTP API views — mirrors views/qa_apis.py from archit1012/qa-bot-llm.
+HTTP API views.
 
 Creates shared MistralConfig once (like global ChatOpenAI in the reference) and
 injects it into the QA service for each /upload call.

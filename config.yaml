@@ -5,7 +5,7 @@
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
 llm:
-  model: "mistral-small-latest"     # Fast + cost-effective default (overridden by MISTRAL_MODEL env)
+  model: "mistral-medium-latest"     # Fast + cost-effective default (overridden by MISTRAL_MODEL env)
   temperature: 0.1                  # Low = deterministic; override with MISTRAL_TEMPERATURE env if set
   max_tokens: 2048
   # top_p: 0.95                      # Optional nucleus sampling (omit = provider default)

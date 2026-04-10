@@ -982,7 +982,7 @@ class ModelComparator:
         # Create report
         report = ComparisonReport(
             timestamp=time.strftime('%Y-%m-%d %H:%M:%S'),
-            document_name=chunks[0].document if chunks else "Unknown",
+            document_name=chunks[0].metadata.get("document", "Unknown") if chunks else "Unknown",
             num_statements_tested=len(test_statements),
             models_tested=self.models,
             results=results,

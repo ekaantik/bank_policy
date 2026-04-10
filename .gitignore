@@ -73,4 +73,14 @@ htmlcov/
 # Temporary files
 *.tmp
 *.temp
+
+# Secrets — NEVER commit real keys
 .env
+.env.*
+!.env.example
+
+# Setuptools build artifacts
+*.egg-info/
+
+# Pytest temp directories
+.pytest_tmp/

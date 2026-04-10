@@ -3,20 +3,23 @@ Models package — Abstract base classes (ABCs) and concrete implementations.
 
 OOP Hierarchy:
     BaseDocumentProcessor (ABC)
-        L-- SimplePDFParser       (loads PDFs)
-        L-- DocumentChunker       (splits into chunks)
+        L-- NormalizedPDFParser  (loads + normalizes PDFs)  [alias: SimplePDFParser]
+        L-- DocumentChunker      (splits into chunks)
+        L-- SimpleJSONParser     (loads JSON documents)
 
     BaseEmbedder (ABC)
-        L-- EmbeddingPipeline     (ChromaDB + sentence-transformers)
+        L-- EmbeddingPipeline    (ChromaDB + sentence-transformers)
 
     BaseClauseSegmenter (ABC)
-        L-- ClauseSegmenter       (regex + LLM fallback)
+        L-- HierarchicalSegmenter  (regex + LLM fallback; primary implementation)
+        L-- ClauseSegmenter        (legacy shim wrapping HierarchicalSegmenter)
 
     PolicyAnalyzer                (keyword-based policy categorization)
     QuestionGenerator             (LLM compliance question generation)
     AutoTuner / AdaptiveTuner     (hyperparameter optimization)
+    ModelComparator               (cross-model quality comparison)
 
-Clause / vector metadata types live in ``app.common.schemas`` (e.g. ClauseVectorMetadata).
+Clause / vector metadata types live in ``app.common.schemas``.
 """
 from .base_document_processor import BaseDocumentProcessor
 from .base_embedder import BaseEmbedder
@@ -24,11 +27,11 @@ from .base_clause_segmenter import BaseClauseSegmenter
 from .document_processor import SimplePDFParser, DocumentChunker
 from .json_document_processor import SimpleJSONParser
 from .embedder import EmbeddingPipeline
-from .clause_segmenter import ClauseSegmenter
+from .clause_segmenter import ClauseSegmenter, HierarchicalSegmenter
 from .clause_comparator import ClauseMatcher, ComplianceReasoner, GapDetector
 from .compliance_scorer import ComplianceScorer
 from .policy_analyzer import PolicyAnalyzer, PolicyStatement, PolicyCategory
-from .question_generator import QuestionGenerator, AutoTuner, AdaptiveTuner
+from .question_generator import QuestionGenerator, AutoTuner, AdaptiveTuner, ModelComparator
 
 __all__ = [
     # ABCs
@@ -42,6 +45,7 @@ __all__ = [
     "EmbeddingPipeline",
     # Clause pipeline
     "ClauseSegmenter",
+    "HierarchicalSegmenter",
     "ClauseMatcher",
     "ComplianceReasoner",
     "GapDetector",
@@ -54,4 +58,5 @@ __all__ = [
     "QuestionGenerator",
     "AutoTuner",
     "AdaptiveTuner",
+    "ModelComparator",
 ]

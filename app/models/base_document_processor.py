@@ -1,7 +1,7 @@
 """
 BaseDocumentProcessor — Abstract base class for document I/O.
 
-This is the EXACT equivalent of FileProcessor(ABC) from archit1012/qa-bot-llm:
+This module defines the shared processor contract:
 
     class FileProcessor(ABC):
         @abstractmethod
@@ -40,8 +40,7 @@ class BaseDocumentProcessor(ABC):
     """
     Abstract base class for document processing.
 
-    Exact mirror of FileProcessor(ABC) from archit1012/qa-bot-llm —
-    uses identical method names so the service layer's polymorphic calls
+    Uses consistent method names so the service layer's polymorphic calls
     work without knowing the concrete type.
     """
 

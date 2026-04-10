@@ -1,7 +1,5 @@
 """
 Load centralised pipeline settings from config.yaml.
-
-Mirrors the config file pattern used in archit1012/qa-bot-llm (root config.yaml).
 """
 from pathlib import Path
 from typing import Any, Dict, Optional

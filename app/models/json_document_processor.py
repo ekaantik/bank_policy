@@ -1,5 +1,5 @@
 """
-JSON document processor — mirrors JsonFileProcessor from archit1012/qa-bot-llm.
+JSON document processor.
 
 Loads JSON into ParsedDocument, then uses the same chunking / vectordb contract
 as SimplePDFParser (BaseDocumentProcessor).

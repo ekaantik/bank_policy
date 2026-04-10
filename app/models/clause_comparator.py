@@ -1,32 +1,21 @@
 """
-Clause Comparator — Semantic matching + LLM compliance reasoning + gap detection.
-
-KEY OOP IMPROVEMENT: Dependency Injection
-    The reference repo (qa_apis.py) creates the LLM config ONCE in the views layer
-    and INJECTS it into the service, which passes it to the model:
-
-        # views/qa_apis.py:
-        embeddings = OpenAIEmbeddings()         ← created once
-        chat = ChatOpenAI(...)                  ← created once
-        response = process_request(request, embeddings, chat)  ← injected
-
-    We mirror this: ComplianceReasoner now ACCEPTS a pre-built MistralConfig
-    instead of creating its own:
-
-        # views/pipeline_runner.py:
-        config = MistralConfig(api_key=..., model=...)   ← created once
-        reasoner = ComplianceReasoner(config=config)     ← injected
+Clause Comparator — semantic matching, reranking, LLM reasoning, gap detection.
 
 Components:
-    ClauseMatcher       — top-k semantic search via ChromaDB (injected embedder)
-    ComplianceReasoner  — Mistral LLM judgment (accepts injected MistralConfig)
-    GapDetector         — rules engine combining similarity + LLM output
+    ClauseMatcher          — top-k retrieval via ChromaDB (legacy /sessions)
+    SemanticReranker       — rerank top-10 → top-5 using metadata + lexical overlap
+    ComplianceReasoner     — Mistral LLM judgment (structured candidates)
+    GapDetector            — rules engine: similarity + LLM status → ComplianceResult
+    GapDimensionDetector   — produces typed GapItem list from LLM output + source segment
 """
 import os
+import re
 import time
-from typing import List, Optional
+from typing import List, Optional, Set
 
-from ..common.schemas import PolicyClause, ClauseMatch, ComplianceResult, ComplianceStatus
+from ..common.schemas import (
+    PolicyClause, PolicySegment, ClauseMatch, ComplianceResult, ComplianceStatus, GapItem,
+)
 from .embedder import EmbeddingPipeline
 from ..common.llm_client import MistralConfig, LANGCHAIN_AVAILABLE
 
@@ -40,12 +29,12 @@ MISSING_THRESHOLD = 0.30
 GAP_THRESHOLD     = 0.50
 
 
-# ── ClauseMatcher ──────────────────────────────────────────────────────────────
+# ── ClauseMatcher (legacy) ────────────────────────────────────────────────────
 
 class ClauseMatcher:
     """
     Retrieves top-k semantically similar clauses from the *target* policy
-    using the target policy's EmbeddingPipeline (ChromaDB cosine search).
+    using the target ChromaDB (legacy /sessions flow).
     """
 
     def __init__(self, target_embedder: EmbeddingPipeline):
@@ -73,14 +62,17 @@ class ClauseMatcher:
                 ctx = meta.get('parent_context', '')
                 section = ctx[0] if isinstance(ctx, list) else str(ctx)
 
+            # FIX: read chunk_pages first, fall back to page/pages
             page = meta.get('page', 0)
             if not page:
-                pages = meta.get('pages', [0])
-                page  = pages[0] if isinstance(pages, list) and pages else 0
-
-            filename     = meta.get('filename', '')
-            clause_title = meta.get('clause_title', '')
-            policy_label = meta.get('policy_label', '')
+                pages_raw = meta.get('chunk_pages', meta.get('pages', [0]))
+                if isinstance(pages_raw, str):
+                    import json
+                    try:
+                        pages_raw = json.loads(pages_raw)
+                    except Exception:
+                        pages_raw = [0]
+                page = pages_raw[0] if isinstance(pages_raw, list) and pages_raw else 0
 
             matches.append(ClauseMatch(
                 text=doc,
@@ -88,9 +80,9 @@ class ClauseMatcher:
                 similarity_score=round(similarity, 4),
                 section=section,
                 page=page,
-                filename=filename,
-                clause_title=clause_title,
-                policy_label=policy_label,
+                filename=meta.get('filename', ''),
+                clause_title=meta.get('clause_title', ''),
+                policy_label=meta.get('policy_label', ''),
                 file_id=str(meta.get('file_id', '') or ''),
                 sub_clause_id=str(meta.get('sub_clause_id', '') or ''),
                 parent_clause_id=str(meta.get('parent_clause_id', '') or ''),
@@ -101,26 +93,94 @@ class ClauseMatcher:
         return matches
 
 
+# ── SemanticReranker (v2) ─────────────────────────────────────────────────────
+
+def _jaccard(a: str, b: str) -> float:
+    """Word-level Jaccard overlap."""
+    tokens_a: Set[str] = set(re.findall(r'\b\w{3,}\b', a.lower()))
+    tokens_b: Set[str] = set(re.findall(r'\b\w{3,}\b', b.lower()))
+    if not tokens_a or not tokens_b:
+        return 0.0
+    return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+
+
+def _clause_path_prefix_score(source_path: str, candidate_path: str) -> float:
+    """
+    Reward candidates whose clause path shares a prefix with the source.
+    E.g. source=5.3, candidate=5 → score 0.5; candidate=5.3.1 → score 0.8.
+    """
+    if not source_path or not candidate_path:
+        return 0.0
+    sp = source_path.split(".")
+    cp = candidate_path.split(".")
+    common = 0
+    for s, c in zip(sp, cp):
+        if s == c:
+            common += 1
+        else:
+            break
+    return min(1.0, common / max(len(sp), 1))
+
+
+class SemanticReranker:
+    """
+    Rerank a list of ClauseMatch candidates using a combination of:
+      - Semantic similarity (from initial retrieval)
+      - Clause path prefix overlap
+      - Lexical (Jaccard) overlap
+      - Modality alignment (mandatory source prefers mandatory candidate)
+    """
+
+    WEIGHTS = {
+        "semantic":   0.55,
+        "lexical":    0.20,
+        "path":       0.15,
+        "modality":   0.10,
+    }
+
+    def rerank(
+        self,
+        candidates: List[ClauseMatch],
+        source_segment: "PolicySegment",
+        top_k: int = 5,
+    ) -> List[ClauseMatch]:
+        if not candidates:
+            return []
+
+        source_text = (source_segment.normalized_text or source_segment.title or "").lower()
+        source_path = source_segment.clause_path or ""
+        source_modality = source_segment.modality
+
+        scored = []
+        for c in candidates:
+            sem   = c.similarity_score
+            lex   = _jaccard(source_text, c.text.lower())
+            path  = _clause_path_prefix_score(
+                source_path, c.metadata.get("clause_path", c.section or "")
+            )
+            cand_modality = c.metadata.get("modality", "informational")
+            mod = 1.0 if cand_modality == source_modality else 0.5
+
+            combined = (
+                self.WEIGHTS["semantic"] * sem
+                + self.WEIGHTS["lexical"]  * lex
+                + self.WEIGHTS["path"]     * path
+                + self.WEIGHTS["modality"] * mod
+            )
+            scored.append((combined, c))
+
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [c for _, c in scored[:top_k]]
+
+
 # ── ComplianceReasoner ─────────────────────────────────────────────────────────
 
 class ComplianceReasoner:
     """
-    Uses Mistral LLM to determine whether the target policy adequately
-    covers a source policy requirement.
+    Mistral LLM compliance judgment.  Accepts pre-built MistralConfig (DI).
 
-    DEPENDENCY INJECTION: Accepts an optional pre-built MistralConfig.
-    This mirrors how qa_apis.py injects `chat` into process_request:
-
-        # qa_apis.py (reference repo):
-        chat = ChatOpenAI(...)                      ← created once in views
-        response = process_request(request, embeddings, chat)  ← injected
-
-        # Our views/pipeline_runner.py:
-        self.config = MistralConfig(api_key=..., model=...)   ← created once
-        reasoner = ComplianceReasoner(config=self.config)      ← injected
-
-    Falls back to creating its own MistralConfig if none is injected
-    (backward compatibility).
+    Prompt improvement: passes structured candidate metadata (modality, clause_path)
+    to the LLM so it can reason about modal word differences explicitly.
     """
 
     _SYSTEM = (
@@ -133,8 +193,9 @@ class ComplianceReasoner:
 
     _PROMPT = """\
 [SOURCE POLICY — requirement to satisfy]
-Title : {source_title}
-Text  : \"{source_text}\"
+Title    : {source_title}
+Modality : {source_modality}
+Text     : "{source_text}"
 
 [TARGET POLICY — candidates found via semantic search]
 {candidates_block}
@@ -146,6 +207,7 @@ Return JSON exactly:
   "status": "Compliant" | "Partial" | "Non-Compliant" | "Missing",
   "reason": "<2-3 sentence explanation>",
   "gap": "<specific missing requirement, or empty string if Compliant>",
+  "gap_dimensions": ["missing_requirement" | "weaker_modality" | "missing_threshold" | "missing_scope" | "missing_frequency" | "missing_actor" | "missing_evidence"],
   "best_candidate_index": <1..{n} or 0 if none relevant>,
   "confidence": <0.0..1.0>,
   "evidence_quote": "<most relevant verbatim quote from target, or empty string>"
@@ -166,27 +228,9 @@ Definitions:
         max_tokens: int = 1024,
         config: "MistralConfig" = None,
     ):
-        """
-        Initialise the reasoner.
-
-        Preferred usage (dependency injection — mirrors reference repo):
-            config = MistralConfig(api_key=..., model=...)
-            reasoner = ComplianceReasoner(config=config)
-
-        Legacy usage (creates its own config — backward compatible):
-            reasoner = ComplianceReasoner(api_key=..., model=...)
-
-        Args:
-            api_key:     Mistral API key (only used if config is None).
-            model:       Model name (only used if config is None).
-            temperature: Temperature (only used if config is None).
-            max_tokens:  Max tokens (only used if config is None).
-            config:      Pre-built MistralConfig (preferred — dependency injection).
-        """
         if not LANGCHAIN_AVAILABLE:
             raise ImportError("Install langchain-mistralai: pip install langchain-mistralai")
 
-        # Use injected config if provided; otherwise create one (backward compat)
         if config is not None:
             _config = config
         else:
@@ -197,11 +241,7 @@ Definitions:
                 max_tokens=max_tokens,
             )
 
-        # get_comparison_chain mirrors get_qa_chain(vector_db) in OpenAIConfig
-        self.chain = _config.get_comparison_chain(
-            embedder=None,           # no retriever needed — we handle retrieval separately
-            system_prompt=self._SYSTEM,
-        )
+        self.chain = _config.get_comparison_chain(embedder=None, system_prompt=self._SYSTEM)
         self.model_name = _config.model_name
         print(f"  ComplianceReasoner ready: {self.model_name}")
 
@@ -216,21 +256,34 @@ Definitions:
                 "status": "Missing",
                 "reason": f"No relevant clauses found in target policy for: {source_clause.title}",
                 "gap": f"Target policy has no clause addressing: {source_clause.title}",
+                "gap_dimensions": ["missing_requirement"],
                 "best_candidate_index": 0,
                 "confidence": 0.95,
                 "evidence_quote": "",
             }
 
+        # Determine source modality from text
+        text_lower = (source_clause.text or "").lower()
+        if any(kw in text_lower for kw in ("must", "shall", "required", "mandatory")):
+            source_modality = "mandatory"
+        elif any(kw in text_lower for kw in ("should", "may", "can", "could")):
+            source_modality = "advisory"
+        else:
+            source_modality = "informational"
+
         candidates_block = ""
         for i, c in enumerate(candidates[:5], 1):
             snippet = c.text[:400] + ("…" if len(c.text) > 400 else "")
+            modality = c.metadata.get("modality", "unknown")
+            path     = c.metadata.get("clause_path", c.section or "")
             candidates_block += (
-                f"{i}. [Section: {c.section} | Similarity: {c.similarity_score:.2f}]\n"
+                f"{i}. [Path: {path} | Similarity: {c.similarity_score:.2f} | Modality: {modality}]\n"
                 f'   "{snippet}"\n\n'
             )
 
         input_text = self._PROMPT.format(
             source_title=source_clause.title[:120],
+            source_modality=source_modality,
             source_text=source_clause.text[:600],
             candidates_block=candidates_block.strip(),
             n=len(candidates[:5]),
@@ -248,6 +301,7 @@ Definitions:
             "status": "Partial",
             "reason": "LLM unavailable; similarity score used as proxy.",
             "gap": "",
+            "gap_dimensions": [],
             "best_candidate_index": 1,
             "confidence": 0.3,
             "evidence_quote": candidates[0].text[:200] if candidates else "",
@@ -267,28 +321,25 @@ Definitions:
             conf = min(1.0, max(0.0, float(raw.get("confidence", 0.5))))
         except (ValueError, TypeError):
             conf = 0.5
+        dims = raw.get("gap_dimensions", [])
+        if not isinstance(dims, list):
+            dims = []
         return {
             "status": status,
             "reason": str(raw.get("reason", ""))[:500],
             "gap": str(raw.get("gap", ""))[:300],
+            "gap_dimensions": [str(d) for d in dims],
             "best_candidate_index": idx,
             "confidence": conf,
             "evidence_quote": str(raw.get("evidence_quote", ""))[:300],
         }
 
 
-# ── GapDetector ────────────────────────────────────────────────────────────────
+# ── GapDetector (legacy + v2 compat) ─────────────────────────────────────────
 
 class GapDetector:
     """
-    Rules engine combining similarity thresholds + LLM judgement
-    to produce a final ComplianceResult.
-
-    Priority rules (evaluated in order):
-        1. No candidates OR max similarity < missing_threshold  → Missing
-        2. LLM explicitly says "Missing"                        → Missing
-        3. max similarity < gap_threshold AND LLM "Non-Compliant" → Non-Compliant
-        4. Otherwise use LLM status directly
+    Rules engine: combines similarity thresholds + LLM status → ComplianceResult.
     """
 
     def __init__(
@@ -296,10 +347,8 @@ class GapDetector:
         missing_threshold: Optional[float] = None,
         gap_threshold: Optional[float] = None,
     ):
-        self.missing_threshold = (
-            MISSING_THRESHOLD if missing_threshold is None else missing_threshold
-        )
-        self.gap_threshold = GAP_THRESHOLD if gap_threshold is None else gap_threshold
+        self.missing_threshold = MISSING_THRESHOLD if missing_threshold is None else missing_threshold
+        self.gap_threshold     = GAP_THRESHOLD if gap_threshold is None else gap_threshold
 
     def detect(
         self,
@@ -308,9 +357,8 @@ class GapDetector:
         llm_result: dict,
         direction: str = "A→B",
     ) -> ComplianceResult:
-        max_sim = max((c.similarity_score for c in candidates), default=0.0)
-        best_match: Optional[ClauseMatch] = candidates[0] if candidates else None
-
+        max_sim    = max((c.similarity_score for c in candidates), default=0.0)
+        best_match = candidates[0] if candidates else None
         llm_status = llm_result.get("status", "Partial")
         reason     = llm_result.get("reason", "")
         gap        = llm_result.get("gap", "")
@@ -350,3 +398,111 @@ class GapDetector:
             evidence_quote=evidence,
             direction=direction,
         )
+
+
+# ── GapDimensionDetector (v2) ─────────────────────────────────────────────────
+
+_VALID_DIMENSIONS = {
+    "missing_requirement",
+    "weaker_modality",
+    "missing_threshold",
+    "missing_scope",
+    "missing_frequency",
+    "missing_actor",
+    "missing_evidence",
+}
+
+
+class GapDimensionDetector:
+    """
+    Converts LLM output + source-segment metadata into typed GapItem objects.
+
+    Falls back to rule-based detection when the LLM does not produce
+    gap_dimensions (e.g. when using the legacy reasoner prompt).
+    """
+
+    def detect_dimensions(
+        self,
+        source_segment: "PolicySegment",
+        best_match: Optional[ClauseMatch],
+        llm_out: dict,
+    ) -> List[GapItem]:
+        status = llm_out.get("status", "Compliant")
+        if status == "Compliant":
+            return []
+
+        # Start with LLM-reported dimensions
+        llm_dims = [d for d in llm_out.get("gap_dimensions", []) if d in _VALID_DIMENSIONS]
+
+        # Rule-based fallback
+        if not llm_dims:
+            llm_dims = self._rule_based_dims(source_segment, best_match, llm_out)
+
+        source_id = source_segment.segment_id
+        target_id = best_match.clause_id if best_match else ""
+        gap_text  = llm_out.get("gap", "")
+
+        return [
+            GapItem(
+                dimension=dim,
+                source_segment_id=source_id,
+                target_segment_id=target_id,
+                description=gap_text or f"Gap dimension: {dim}",
+            )
+            for dim in (llm_dims or ["missing_requirement"])
+        ]
+
+    @staticmethod
+    def _rule_based_dims(
+        source_segment: "PolicySegment",
+        best_match: Optional[ClauseMatch],
+        llm_out: dict,
+    ) -> List[str]:
+        dims = []
+
+        if llm_out.get("status") == "Missing":
+            return ["missing_requirement"]
+
+        src_text = (source_segment.normalized_text or "").lower()
+        tgt_text = best_match.text.lower() if best_match else ""
+
+        # Weaker modality: source is mandatory but target is not
+        src_mandatory = any(kw in src_text for kw in ("must", "shall", "required"))
+        tgt_mandatory = any(kw in tgt_text for kw in ("must", "shall", "required"))
+        if src_mandatory and not tgt_mandatory:
+            dims.append("weaker_modality")
+
+        # Missing threshold: source has numbers/percentages, target doesn't
+        _NUM_RE = re.compile(r'\d+')
+        if _NUM_RE.search(src_text) and not _NUM_RE.search(tgt_text):
+            dims.append("missing_threshold")
+
+        # Missing actor: source names a role, target doesn't
+        _ACTOR_RE = re.compile(
+            r'\b(officer|committee|board|manager|vendor|team|department|ciso|dpo|admin)\b'
+        )
+        if _ACTOR_RE.search(src_text) and not _ACTOR_RE.search(tgt_text):
+            dims.append("missing_actor")
+
+        # Missing frequency: source has time-based terms, target doesn't
+        _FREQ_RE = re.compile(
+            r'\b(annual|quarterly|monthly|weekly|daily|periodic|regular|frequency|review cycle)\b'
+        )
+        if _FREQ_RE.search(src_text) and not _FREQ_RE.search(tgt_text):
+            dims.append("missing_frequency")
+
+        # Missing scope: source specifies an applicability scope, target doesn't
+        _SCOPE_RE = re.compile(
+            r'\b(all employees|third[- ]party|contractor|applicable to|within scope)\b'
+        )
+        if _SCOPE_RE.search(src_text) and not _SCOPE_RE.search(tgt_text):
+            dims.append("missing_scope")
+
+        # Missing evidence: source requires audit/evidence, target doesn't
+        _EVID_RE = re.compile(
+            r'\b(audit|evidence|log|record|report|document|certificate|attest)\b'
+        )
+        if _EVID_RE.search(src_text) and not _EVID_RE.search(tgt_text):
+            dims.append("missing_evidence")
+
+        return dims or ["missing_requirement"]

@@ -6,9 +6,7 @@ Merges what was previously split across:
     src/comparison_report.py   — ComparisonReportGenerator (compliance report)
 
 Both are output/presentation classes with no business logic, so they
-belong together in common/ as shared utilities — matching the pattern of
-common/openapi.py in archit1012/qa-bot-llm which centralised all output
-helpers into one place.
+belong together in common/ as shared utilities.
 """
 import re
 from pathlib import Path

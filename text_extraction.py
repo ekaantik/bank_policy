@@ -15,18 +15,8 @@ Hyperparameter Options:
   --model=NAME          : Mistral model name
   --auto-tune           : Automatically tune hyperparameters for best accuracy
   --compare-models      : Compare different models for efficiency
-
-Architecture note:
-  This script is the views/CLI entry point.
-  It delegates to app.views.pipeline_runner.PipelineRunner (views layer),
-  which calls app.service.document_service.DocumentService (service layer),
-  which uses app.models.* (models layer).
-  This mirrors the layered architecture of archit1012/qa-bot-llm.
 """
-# ── New layered architecture imports ────────────────────────────────────────
-from app.views.pipeline_runner import PipelineRunner
-from app.service.document_service import DocumentService
-
+from app.service.document_service import DocumentService as DocumentPipeline
 from pathlib import Path
 import sys
 import json
@@ -37,17 +27,14 @@ try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
-    pass  # python-rtv not required for standard mode
+    pass  # python-dotenv not required for standard mode
 
-# Advanced components (optional) — now in app/models/
+# Advanced components (optional)
 try:
     from app.models.policy_analyzer import PolicyAnalyzer
     from app.models.question_generator import (
-        QuestionGenerator,
-        AutoTuner,
-        AdaptiveTuner,
-        ModelComparator,
-        list_available_models,
+        QuestionGenerator, AutoTuner, AdaptiveTuner,
+        ModelComparator, list_available_models,
     )
     from app.common.excel_utils import export_compliance_questions_to_excel
     ADVANCED_AVAILABLE = True
@@ -470,22 +457,22 @@ def main():
     
     # Single output directory
     output_dir = "output"
-
-    # Initialize pipeline using DocumentService (app/service layer)
-    service = DocumentService(
+    
+    # Initialize pipeline
+    pipeline = DocumentPipeline(
         output_dir=output_dir,
         max_chunk_chars=3000,
         min_chunk_chars=500
     )
-
+    
     try:
         # Process with intelligent chunking
-        results = service.process(
+        results = pipeline.process(
             pdf_path,
-            output_format="txt",
-            overwrite_files=False
+            output_format="txt",      # or "json" or "md"
+            overwrite_files=False     # Don't overwrite existing files
         )
-
+        
         # Display statistics
         print("\nPROCESSING STATISTICS:")
         print("-" * 80)
@@ -493,7 +480,7 @@ def main():
         print(f"  Total Sections:     {results['stats']['total_sections']}")
         print(f"  Total Chunks:       {results['stats']['total_chunks']}")
         print(f"  Avg Chunk Size:     {results['stats']['avg_chunk_size']} chars")
-        print(f"  Chunk Files:        {len(results.get('chunk_files', []))}")
+        print(f"  Files Created:      {results['stats']['total_files_created']}")
         print("-" * 80)
         
         # Advanced Processing (if enabled)
@@ -676,10 +663,11 @@ def main():
         # Summary
         print("\nOUTPUT FILES:")
         print("-" * 80)
-        print(f"  Excel Index  : {results.get('excel_path', 'N/A')}")
-        print(f"  Chunk Files  : {len(results.get('chunk_files', []))} files in {output_dir}/chunks/")
-        print(f"  Vector DB    : {output_dir}/vectordb/")
-        print(f"  Parsed JSON  : {output_dir}/[document]_parsed.json")
+        print(f"Excel Index:     {results['excel_path']}")
+        print(f"Chunk Files:     {len(results['chunk_files'])} files in {output_dir}/chunks/")
+        print(f"Chunk Index:     {results['excel_path']}")
+        print(f"Vector DB:       {output_dir}/vectordb/")
+        print(f"JSON Outputs:    {output_dir}/[document]_parsed.json, _graph.json")
         
         if advanced_mode and 'compliance_questions' in results:
             print(f"\nADVANCED OUTPUTS:")

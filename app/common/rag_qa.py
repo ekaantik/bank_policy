@@ -1,8 +1,7 @@
 """
 RAG question answering over an indexed embedder.
 
-Mirrors common/openapi.py:get_response_from_query from archit1012/qa-bot-llm,
-adapted for EmbeddingPipeline + Mistral instead of FAISS + ChatOpenAI.
+Adapted for EmbeddingPipeline + Mistral instead of FAISS + ChatOpenAI.
 """
 from typing import Any, List, Tuple
 

@@ -1,8 +1,7 @@
 """
 HTTP-oriented wrapper for policy comparison — keeps FastAPI routers thin.
 
-Delegates to PolicyComparisonPipeline (service layer), mirroring qa-bot-llm’s
-pattern of views → service → models.
+Delegates to PolicyComparisonPipeline using the views → service → models pattern.
 """
 from pathlib import Path
 from typing import Any, Dict, Optional

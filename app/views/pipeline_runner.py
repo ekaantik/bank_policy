@@ -1,7 +1,7 @@
 """
 PipelineRunner — Views layer entry point.
 
-This directly mirrors views/qa_apis.py from archit1012/qa-bot-llm:
+This module creates shared resources once and passes them through the pipeline:
 
     # qa_apis.py (reference):
     embeddings = OpenAIEmbeddings()                    ← created ONCE at module level
@@ -47,10 +47,8 @@ class PipelineRunner:
     """
     CLI views layer — creates shared resources once and injects them.
 
-    Mirrors views/qa_apis.py from archit1012/qa-bot-llm:
-        - qa_apis.py creates 'embeddings' + 'chat' once at module level
-        - PipelineRunner creates 'config' + 'embedder' once in __init__
-        - Both inject these shared objects into all downstream calls
+        - shared resources are created once in __init__
+        - downstream services receive those shared objects through injection
 
     KEY OOP PRINCIPLE: Dependency Injection
         Resources are created in the views layer and flow DOWNWARD:

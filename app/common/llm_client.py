@@ -1,7 +1,7 @@
 """
 MistralConfig — Shared LLM configuration and chain factory.
 
-This directly mirrors OpenAIConfig in common/openapi.py from archit1012/qa-bot-llm:
+This module centralises LLM setup and reusable chain construction:
 
     class OpenAIConfig:
         def __init__(self):
@@ -51,8 +51,6 @@ except ImportError:
 class MistralConfig:
     """
     Mistral LLM configuration — shared config object.
-
-    Mirrors OpenAIConfig from archit1012/qa-bot-llm/common/openapi.py.
 
     Created ONCE in the views layer and injected into the service layer,
     which passes it into models. This is dependency injection — no class

@@ -1,5 +1,5 @@
 """
-QA upload orchestration — mirrors qa_apis_service.py from archit1012/qa-bot-llm.
+QA upload orchestration.
 
 Factory by extension, then document_loader → text_splitter → prepare_vectordb,
 then RAG answers for each question in the uploaded questions JSON.

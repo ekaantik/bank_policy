@@ -1,8 +1,5 @@
 """
-Service package — Orchestration and factory layer.
-
-Mirrors the service/ layer in archit1012/qa-bot-llm:
-    qa_apis_service.py  →  document_service.py + comparison_service.py
+Service package — orchestration and factory layer.
 
 The service layer:
     1. Picks the right model implementation at runtime (factory pattern)

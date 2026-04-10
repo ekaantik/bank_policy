@@ -26,21 +26,43 @@ async def lifespan(app: FastAPI):
 
 def create_fastapi_app() -> FastAPI:
     application = FastAPI(
-        title="File Parsing API",
+        title="Policy Compliance API",
         description=(
-            "Policy A↔B comparison, semantic search on one PDF, and tuned question generation."
+            "Policy registry, hierarchical segment comparison, semantic search, "
+            "and compliance gap analysis for bank-vendor policy contracts.\n\n"
+            "**Primary flow**: `POST /policies` → `POST /policies/{id}/versions` → `POST /comparisons`\n\n"
+            "**Secondary audit flow** (optional): "
+            "`POST /question-comparisons` → `GET /question-comparisons/{job_id}/questions` "
+            "→ `GET /question-comparisons/{job_id}/answers` → `GET /question-comparisons/{job_id}/gaps`\n\n"
+            "*Legacy session flow (`/sessions`) is retained for internal debugging only "
+            "and does not appear in this schema.*"
         ),
+        version="2.0.0",
         lifespan=lifespan,
     )
+
+    # ── v2 Public endpoints ────────────────────────────────────────────────────
+    from .views.policies_api import router as policies_router
+    from .views.comparisons_api import router as comparisons_router
+    from .views.question_comparisons_api import router as question_comparisons_router
     from .views.system_api import router as system_router
+
+    # ── Legacy / debug endpoints (hidden from public OpenAPI schema) ───────────
     from .views.comparison_api import router as comparison_router
     from .views.tools_api import router as tools_router
     from .views.sessions_api import router as sessions_router
 
+    # Public routes — appear in /docs
+    application.include_router(policies_router)
+    application.include_router(comparisons_router)
+    application.include_router(question_comparisons_router)
     application.include_router(system_router)
-    application.include_router(comparison_router)
-    application.include_router(tools_router)
-    application.include_router(sessions_router)
+
+    # Internal/debug routes — callable but hidden from /docs and generated clients
+    application.include_router(comparison_router, include_in_schema=False)
+    application.include_router(tools_router,      include_in_schema=False)
+    application.include_router(sessions_router,   include_in_schema=False)
+
     return application
 
 

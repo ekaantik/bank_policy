@@ -1,5 +1,5 @@
 """
-Flask application entry — mirrors app/app.py from archit1012/qa-bot-llm.
+Flask application entry point.
 
 Run from repository root::
 

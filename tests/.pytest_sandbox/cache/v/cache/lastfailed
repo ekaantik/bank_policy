@@ -1,0 +1,7 @@
+{
+  "tests/test_fastapi_compare.py": true,
+  "tests/test_openapi_schema_consistency.py": true,
+  "tests/test_question_comparisons_api.py": true,
+  "tests/test_sessions_api.py": true,
+  "tests/test_tools_api.py": true
+}

@@ -1,192 +1,319 @@
-# Policy Compliance Pipeline
+# Policy Compliance API
 
-This project compares two policy documents clause by clause and shows where **Policy B** is compliant, partially compliant, non-compliant, or missing coverage against **Policy A** (source of truth).
+A registry-first policy compliance pipeline for bank-vendor contract analysis.
+PDFs are registered as versioned policy objects; structured clause segments are embedded
+and searched semantically; cross-policy compliance gaps are surfaced through a structured
+comparison job.
 
-It targets policy audit workflows where you need the verdict plus traceability: file, clause, sub-clause, section, page, and explanation.
+---
 
-The layout follows the same layered idea as [qa-bot-llm](https://github.com/archit1012/qa-bot-llm): **views** (HTTP/CLI) → **service** (orchestration) → **models** (parsers, segmenters, embedders) → **common** (schemas, LLM helpers).
+## Table of Contents
 
-## Repository layout (project root)
+1. [Quick Start](#quick-start)
+2. [How It Works - Primary Flow](#how-it-works---primary-flow)
+3. [Secondary Audit Workflow](#secondary-audit-workflow-question-driven)
+4. [Public API Reference](#public-api-reference)
+5. [Policy Reuse and Incremental Re-embedding](#policy-reuse-and-incremental-re-embedding)
+6. [Project Structure](#project-structure)
+7. [Running the Server](#running-the-server)
+8. [Running Tests](#running-tests)
+9. [Current Limitations](#current-limitations)
+10. [Internal / Debug Endpoints](#internal--debug-endpoints-legacy)
+11. [Environment Setup](#environment-setup)
 
-Keep these folders at the **main directory** (repository root):
+---
 
-| Folder | Purpose |
-|--------|---------|
-| **`tests/`** | Pytest suite. Convention is root-level `tests/`; run with `uv run pytest`. |
-| **`samples/`** | Example PDFs or small fixtures for local runs and demos. Large binaries can stay untracked (see `.gitignore`). |
-| **`output/`** | **Generated** artifacts: Excel reports, JSON, ChromaDB `vectordb/`, chunk exports. Listed in `.gitignore` so you do not commit build output. |
+## Quick Start
 
-Application code lives under **`app/`** (not `src/`).
+```bash
+# Install (editable)
+pip install -e .
 
-## What it implements today
+# Install dev dependencies for tests
+pip install -e ".[dev]"
 
-- PDF parsing with **PyMuPDF**
-- Optional **JSON** document path for the document-QA flow (see Flask `/upload`)
-- Clause and sub-clause segmentation (regex-first, optional LLM fallback)
-- Clause embeddings (**sentence-transformers**) and **ChromaDB** indexing
-- Semantic top-k matching and **Mistral**-based compliance reasoning with gap detection
-- Bidirectional scoring (A→B and B→A)
-- **Excel** and **JSON** comparison outputs; segment manifest for audit
-- **FastAPI** endpoint for policy comparison (Excel download)
-- **Flask** endpoint for RAG Q&A over a single document (same pattern as qa-bot `/upload`)
-
-## Installation (uv)
-
-This project is set up for **[uv](https://github.com/astral-sh/uv)** and a local **`.venv/`**.
-
-```powershell
-cd "path\to\File Parsing"
-uv sync --all-groups
-```
-
-Optional: activate the venv.
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Dependencies are declared in `pyproject.toml`; lockfile is `uv.lock`.
-
-Environment:
-
-- **`MISTRAL_API_KEY`** — required for LLM segmentation, compliance reasoning, and RAG QA.
-- **`MISTRAL_MODEL`** — optional override (default `mistral-small-latest`).
-- **`EMBEDDING_MODEL`** — optional override for sentence-transformers (API layers).
-
-## Configuration
-
-Root **`config.yaml`** drives defaults for chunking, comparison thresholds, LLM model name, and output directory. Load programmatically via `PipelineRunner.from_config_file()` or the helpers used by the FastAPI comparison service.
-
-## Main pipelines
-
-### 1. Policy comparison (Python API)
-
-```python
-from pathlib import Path
-from app.service.comparison_service import PolicyComparisonPipeline
-
-pipeline = PolicyComparisonPipeline(output_dir="./output")
-report_path = pipeline.compare(
-    pdf_a="samples/policy_a.pdf",
-    pdf_b="samples/policy_b.pdf",
-)
-print(report_path)
-```
-
-Or use the **views** layer with dependency injection:
-
-```python
-from app.views.pipeline_runner import PipelineRunner
-
-runner = PipelineRunner()  # or PipelineRunner.from_config_file()
-excel_path = runner.run_comparison_pipeline("samples/A.pdf", "samples/B.pdf")
-```
-
-### 2. Manifest-only (no LLM comparison cost)
-
-Inspect segmentation and metadata before a full run:
-
-```python
-from app.service.comparison_service import PolicyComparisonPipeline
-
-pipeline = PolicyComparisonPipeline(output_dir="./output", use_llm_segmentation=False)
-manifest_path = pipeline.build_manifest("samples/A.pdf", "samples/B.pdf")
-```
-
-### 3. Single-document pipeline (CLI)
-
-```powershell
-uv run python text_extraction.py samples\your.pdf
-uv run python text_extraction.py samples\your.pdf --advanced
-```
-
-### 4. HTTP APIs
-
-**FastAPI — policy comparison** (default port 8000):
-
-```powershell
+# Start the API (port 8000)
 uv run uvicorn app.fastapi_app:app --reload --port 8000
 ```
 
-- `GET /health` — liveness
-- `POST /compare/policies` — form fields `policy_a`, `policy_b` (PDFs); returns an **Excel** report when `MISTRAL_API_KEY` is set  
-- `POST /tools/semantic-search` — form fields: `policy` (PDF), `query`, optional `top_k` (1–50). Indexes that PDF in a temp workspace and returns ranked chunk hits (for debugging retrieval).
-- `POST /tools/questions-from-policy` — form field `policy` (PDF) plus optional: uploaded `tuning_json` (AutoTuner output), or `use_cached_tuning` + `tuning_model` + `output_dir` to load `output/tuning/tuning_results_<model>.json`. Uses **AdaptiveTuner** `best_params` / **score** for **QuestionGenerator** hyperparameters before you run a full compare.
-- `GET /tools/tuning/available` — lists cached `tuning_results_*.json` files, or checks one model’s file and returns `cached_score` if present.
+Interactive API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-**Sessions — step-by-step comparison (debug each stage)**
+Set `MISTRAL_API_KEY` in a `.env` file in the project root if you want LLM-powered
+clause disambiguation during segmentation or question generation.
 
-1. `POST /sessions` — multipart `policy_a`, `policy_b` (PDFs) → `{ session_id }`.
-2. `GET /sessions/{session_id}` — which steps have finished + paths.
-3. `POST /sessions/{session_id}/steps/parse` → parsed JSON on disk.
-4. `POST /.../steps/segment` → clause JSON.
-5. `POST /.../steps/embed` → Chroma + `segment_manifest.json`.
-6. `POST /.../steps/compare` — needs `MISTRAL_API_KEY` → comparison result JSON.
-7. `POST /.../steps/score` → `comparison_scores.json`.
-8. `POST /.../steps/export` → Excel + full comparison JSON.
-9. `GET /.../exports/excel` / `GET /.../exports/json` — download artifacts.
-10. `GET /.../artifacts/parsed/{a|b}` / `GET /.../artifacts/manifest` — inspect JSON.
-11. `DELETE /sessions/{session_id}` — remove session folder.
+---
 
-- OpenAPI: `http://localhost:8000/docs`
+## How It Works - Primary Flow
 
-**Flask — document Q&A** (RAG; default port 5000 in `app/app.py`):
+The public workflow from registration to gap export is a six-step sequence.
+Every step uses explicit `policy_id` and `version_id`; there is no implicit
+"latest version" auto-selection.
 
-```powershell
-uv run python -m app.app
+```text
+Step 1 -- POST /policies
+          Register a named policy (bank or vendor).
+          Returns: { policy_id, name, owner_type }
+
+Step 2 -- POST /policies/{policy_id}/versions
+          Upload a PDF. The SHA-256 of the bytes becomes the version_id.
+          Same file -> existing version returned (reused=true, no re-parsing).
+          New file -> hierarchical segmentation + embedding runs.
+          Returns: { version_id, status, segment_count, scorable_segment_count }
+
+Step 3 -- GET /policies/{policy_id}/versions/{version_id}
+          Inspect version status and metadata.
+
+Step 4 -- GET /policies/{policy_id}/versions/{version_id}/segments
+          Browse or filter the structured PolicySegment manifest.
+          Query params: segment_type, scorable_only, skip, limit.
+
+Step 5 -- POST /comparisons
+          Submit an explicit comparison job:
+          {
+            "source_policy_id":  "bank_policy_2025",
+            "source_version_id": "<sha256>",
+            "target_policy_id":  "vendor_policy_q1",
+            "target_version_id": "<sha256>"
+          }
+          Returns: { comparison_id, status }
+
+Step 6 -- GET /comparisons/{comparison_id}/results
+          GET /comparisons/{comparison_id}/gaps
+          POST /comparisons/{comparison_id}/export
 ```
 
-- `POST /upload` — `doc_file` + `question_file` (see `APIs.postman_collection.json`)
+---
 
-Postman variables: `base_url` (Flask), `fastapi_url` (FastAPI).
+## Secondary Audit Workflow (Question-Driven)
 
-## Important output files (under `./output/`)
+The question-driven workflow is an optional secondary analysis mode. It is
+separate from the primary compliance score and does not replace or override it.
+Use it to generate evidence-review artifacts and coverage reports alongside an
+already-completed segment comparison.
 
-These are created at runtime (folder is gitignored except optional `.gitkeep`):
+```text
+Step A -- POST /question-comparisons
+          Submit an audit job using the same explicit version IDs as /comparisons:
+          {
+            "source_policy_id":   "bank_policy_2025",
+            "source_version_id":  "<sha256>",
+            "target_policy_id":   "vendor_policy_q1",
+            "target_version_id":  "<sha256>",
+            "questions_per_segment": 2,
+            "mandatory_only": true
+          }
+          Returns: { job_id, status: "queued" }   (HTTP 202)
 
-- `segment_manifest.json` — clauses and sub-clauses prepared for indexing  
-- `comparison_<a>_vs_<b>.json` — structured comparison result  
-- `compliance_report_*.xlsx` — human-readable report  
-- `vectordb/` — persistent ChromaDB data for the pipeline  
+Step B -- GET /question-comparisons/{job_id}
+          Poll until status == "completed".
 
-## Vector DB traceability (Chroma metadata)
+Step C -- GET /question-comparisons/{job_id}/questions
+          Paginated list of generated audit questions anchored to source segments.
 
-Each embedded clause/sub-clause is stored in Chroma with rich metadata so you can backtrack matches during audits and debugging. In addition to clause identifiers (e.g. `clause_id`, `sub_clause_id`, `parent_clause_id`) the stored metadata includes:
+Step D -- GET /question-comparisons/{job_id}/answers
+          Target-policy retrieval results and supporting evidence snippets.
 
-- `session_id` — ties embeddings to a specific FastAPI session (step-by-step flow) or one-shot compare run
-- `indexed_at` — UTC ISO timestamp of indexing
-- `source_policy` / `policy_label` — which policy the chunk came from (`A`/`B`)
-- `source_pdf_name` / `filename` — original PDF name
-- `source_page_start` / `source_page_end` (and `page`) — provenance in the source document
-- `text_sha256` — hash of chunk text to detect drift / re-embedding changes
-
-## Similarity and gap thresholds
-
-`PolicyComparisonPipeline` accepts:
-
-- `missing_similarity_threshold` — similarities below this tend toward **Missing** (default `0.30`)  
-- `gap_similarity_threshold` — used with LLM output for **Non-Compliant** / gap logic (default `0.50`)  
-
-You can set these in **`config.yaml`** (used when running via `PipelineRunner.from_config_file()` or the FastAPI comparison path that merges YAML defaults).
-
-## Tests
-
-From the repository root:
-
-```powershell
-uv run pytest tests -q
+Step E -- GET /question-comparisons/{job_id}/gaps
+          Coverage report (Answered / Weakly Answered / Unanswered) and
+          mandatory-question gap list.
 ```
 
-## Roadmap (high level)
+The primary registry-first segment comparison is faster and more reliable for
+scoring and contractual gap analysis. The question-driven workflow adds LLM
+question generation plus per-question retrieval, so it is slower and more
+prompt-sensitive. Use it for evidence review and auditor handoff, not as the
+authoritative compliance percentage.
 
-- DOCX and additional ingest backends (beyond PDF/JSON)  
-- Stronger segmentation on difficult PDFs; optional obligation-aware rules (`must` vs `should`)  
-- Async or job-based comparison for very large policies  
-- Richer scoring (e.g. critical vs non-critical gaps)  
-- Optional PDF report export; separate frontend consumes Excel/JSON APIs  
+---
 
-## Low-cost tips
+## Public API Reference
 
-- Run **`build_manifest()`** before **`compare()`** to validate segmentation.  
-- Set **`use_llm_segmentation=False`** when PDFs are clean and structured.  
-- Prefer **`mistral-small-latest`** unless you have measured need for a larger model.  
+### Policies
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/policies` | Register or update a named policy |
+| `GET` | `/policies` | List all registered policies |
+| `GET` | `/policies/{policy_id}` | Get policy metadata |
+| `POST` | `/policies/{policy_id}/versions` | Upload a PDF and create a new version |
+| `GET` | `/policies/{policy_id}/versions` | List all versions for a policy |
+| `GET` | `/policies/{policy_id}/versions/{version_id}` | Get version metadata and status |
+| `GET` | `/policies/{policy_id}/versions/{version_id}/segments` | Paginated segment list |
+
+### Comparisons (Primary)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/comparisons` | Submit a new comparison job |
+| `GET` | `/comparisons/{comparison_id}` | Job status and metadata |
+| `GET` | `/comparisons/{comparison_id}/results` | Full per-clause comparison results |
+| `GET` | `/comparisons/{comparison_id}/gaps` | Filtered list of compliance gaps |
+| `POST` | `/comparisons/{comparison_id}/export` | Generate and download Excel report |
+
+### Question-Comparisons (Secondary)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| `POST` | `/question-comparisons` | Submit a question-driven audit job |
+| `GET` | `/question-comparisons/{job_id}` | Job status and metadata |
+| `GET` | `/question-comparisons/{job_id}/questions` | Paginated generated audit questions |
+| `GET` | `/question-comparisons/{job_id}/answers` | Target-policy retrieval results and evidence |
+| `GET` | `/question-comparisons/{job_id}/gaps` | Coverage report and unanswered mandatory gaps |
+
+All routes above appear in the interactive OpenAPI docs at
+[http://localhost:8000/docs](http://localhost:8000/docs).
+
+---
+
+## Policy Reuse and Incremental Re-embedding
+
+The registry is designed to avoid redundant work:
+
+| Scenario | Behavior |
+|----------|----------|
+| Same PDF uploaded again (same SHA-256) | Existing version returned, `reused=true`. No re-parsing, no re-embedding. |
+| Updated PDF (different SHA-256) | New `version_id` created. Segment manifests are diffed against the previous version. |
+| Unchanged segments | Segment IDs are deterministic (`SHA-256[:16]` of `clause_path + normalized_text`). Chroma upsert is idempotent, so unchanged segments are not re-computed. |
+| Removed segments | Marked `active=false` in Chroma so historical comparison jobs that reference them remain valid. They are never deleted. |
+| New segments | Embedded and upserted into the shared `policy_segments` Chroma collection. |
+
+**Version ID** = `SHA-256(raw PDF bytes)`  
+**Segment ID** = `SHA-256[:16](clause_path + "\x00" + normalized_text)`
+
+---
+
+## Project Structure
+
+```text
+app/
+|-- fastapi_app.py
+|-- views/
+|   |-- policies_api.py
+|   |-- comparisons_api.py
+|   |-- question_comparisons_api.py
+|   |-- system_api.py
+|   |-- sessions_api.py
+|   |-- comparison_api.py
+|   `-- tools_api.py
+|-- service/
+|   |-- policy_registry.py
+|   |-- comparison_service.py
+|   |-- question_comparison_service.py
+|   `-- document_service.py
+|-- models/
+|   |-- document_processor.py
+|   |-- clause_segmenter.py
+|   `-- base_clause_segmenter.py
+`-- common/
+    |-- schemas.py
+    `-- llm_client.py
+
+tests/
+|-- test_version_diff.py
+|-- test_search_segments_fallback.py
+|-- test_hierarchical_segmenter.py
+|-- test_comparison_scoring.py
+|-- test_question_comparison_service.py
+|-- test_question_comparisons_api.py
+|-- test_secondary_workflow_integration.py
+|-- test_openapi_schema_consistency.py
+|-- test_gap_detector.py
+|-- test_parser_normalization.py
+|-- test_segmenter_noise.py
+|-- test_sessions_api.py
+`-- test_tools_api.py
+```
+
+Public routes:
+- [policies_api.py](/D:/New%20folder/File%20Parsing/app/views/policies_api.py)
+- [comparisons_api.py](/D:/New%20folder/File%20Parsing/app/views/comparisons_api.py)
+- [question_comparisons_api.py](/D:/New%20folder/File%20Parsing/app/views/question_comparisons_api.py)
+- [system_api.py](/D:/New%20folder/File%20Parsing/app/views/system_api.py)
+
+Internal/debug routes, hidden from the public OpenAPI schema:
+- [sessions_api.py](/D:/New%20folder/File%20Parsing/app/views/sessions_api.py)
+- [comparison_api.py](/D:/New%20folder/File%20Parsing/app/views/comparison_api.py)
+- [tools_api.py](/D:/New%20folder/File%20Parsing/app/views/tools_api.py)
+
+---
+
+## Running the Server
+
+```bash
+uv run uvicorn app.fastapi_app:app --reload --port 8000
+```
+
+Interactive OpenAPI docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+## Running Tests
+
+```bash
+# All tests
+uv run pytest
+
+# Core guardrails
+uv run pytest tests/test_version_diff.py tests/test_search_segments_fallback.py tests/test_hierarchical_segmenter.py tests/test_comparison_scoring.py -v
+
+# Secondary workflow
+uv run pytest tests/test_question_comparison_service.py tests/test_question_comparisons_api.py tests/test_secondary_workflow_integration.py -v
+
+# Public-vs-internal schema consistency
+uv run pytest tests/test_openapi_schema_consistency.py -v
+```
+
+`pytest` should be run inside the project venv after `pip install -e ".[dev]"`.
+The repo config forces temp and cache directories into a workspace-local test
+sandbox so Windows runs do not depend on the system temp directory.
+
+---
+
+## Current Limitations
+
+| Area | Status | Detail |
+|------|--------|--------|
+| `search_segments()` fallback bug | Fixed | `sid` -> `raw_sid` reconstruction bug is covered by regression tests |
+| Incremental re-embedding | Active | `diff_and_update()` only re-embeds changed and added segments |
+| `ClauseSegmenter._segment_section()` shim | Kept | Legacy contract remains for internal/debug compatibility |
+| `/sessions` public exposure | Hidden | Router is registered with `include_in_schema=False` |
+| Auto-comparison of latest versions | Not supported | Explicit `source_version_id` and `target_version_id` are always required |
+| Chroma isolation across policies | Fixed | Scoped IDs: `{policy_id}:{version_id[:16]}:{segment_id}` |
+| Question-comparison workflow | Available | Optional secondary audit mode, not the authoritative score |
+
+---
+
+## Internal / Debug Endpoints (Legacy)
+
+These endpoints are not part of the public product flow. They are retained for
+internal debugging and support tooling only, and they are excluded from the
+public OpenAPI schema via `include_in_schema=False`.
+
+| Endpoint | Purpose |
+|----------|---------|
+| `POST /sessions` | One-shot document pair upload for the legacy comparison pipeline |
+| `GET /sessions/{session_id}` | Retrieve session state |
+| `POST /sessions/{session_id}/steps/*` | Step-by-step pipeline execution |
+| `POST /compare/policies` | Legacy one-shot compare without the registry |
+| `GET /tools/*` | Debug utilities such as segment inspection and re-embed triggers |
+
+Do not build integrations against these endpoints.
+
+---
+
+## Environment Setup
+
+Create a `.env` file in the project root:
+
+```env
+MISTRAL_API_KEY=your_key_here
+```
+
+The API works without a Mistral key. Only LLM-based clause disambiguation
+(`use_llm_fallback=True`) and question generation are disabled.
+
+---
+
+## License
+
+MIT

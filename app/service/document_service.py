@@ -1,7 +1,7 @@
 """
 DocumentService — Factory + orchestrator for single-document processing.
 
-Directly mirrors qa_apis_service.py from archit1012/qa-bot-llm:
+This service follows the standard orchestration flow used in this project:
 
     # qa_apis_service.py (reference):
     def process_request(request, embeddings, chat):  ← embeddings INJECTED
@@ -38,7 +38,7 @@ class DocumentService:
     """
     Orchestrates single-document processing pipeline.
 
-    Mirrors process_request() in qa_apis_service.py:
+    The processing flow is:
         1. Factory: picks the right processor class by file extension
         2. Calls document_loader() → text_splitter() → prepare_vectordb()
            using the injected embedder (dependency injection from views layer)
@@ -193,13 +193,21 @@ class DocumentService:
                 results['distances'][0],
                 results['metadatas'][0],
             )):
+                # FIX: embedder stores page list as "chunk_pages"; fall back to "pages"
+                import json as _json
+                pages_raw = meta.get('chunk_pages', meta.get('pages', []))
+                if isinstance(pages_raw, str):
+                    try:
+                        pages_raw = _json.loads(pages_raw)
+                    except Exception:
+                        pages_raw = []
                 formatted.append({
                     "rank": i + 1,
                     "text": doc,
                     "score": f"{(1 - dist):.3f}",
                     "document": meta.get('document', 'N/A'),
                     "section": meta.get('section_title', 'N/A'),
-                    "pages": meta.get('pages', []),
+                    "pages": pages_raw,
                 })
         return {"query": query, "results": formatted}
 

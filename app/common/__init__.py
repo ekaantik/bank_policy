@@ -1,8 +1,5 @@
 """
 Common package — shared schemas, LLM configuration, and Excel utilities.
-
-Mirrors common/openapi.py from archit1012/qa-bot-llm:
-    OpenAIConfig → MistralConfig (shared LLM config object)
 """
 from .schemas import (
     DocumentElement, DocumentSection, ParsedDocument,
